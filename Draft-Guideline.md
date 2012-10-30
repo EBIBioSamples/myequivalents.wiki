@@ -32,3 +32,5 @@ For instance, to build a flavour of the command line package that works with the
 Profiles define pre-packaged configuration options, in most cases they can be changed after installation. For instance, the command line package comes with the hibernate.properties file, which you can edit as you wish.
 
 The web service .war is not shipped with such a file, since it's bad practice to bind .wars to components that you may want to change on your web server configuration side. You need to put hibernate.properties file in the class path seen by your web server, such as a configuration directory. We will implement database binding based on Java data sources in future.
+
+TO BE CONTINUED
