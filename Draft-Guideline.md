@@ -34,4 +34,29 @@ Profiles named test.* are database configurations used for JUnit tests (or other
 Profiles named differently than that may affect the main build. For example, if you issue: 
 `mvn -Ptest.hsql, oracle_test` all the JUnit tests will be run against a volatile in-memory database and the command line will be shipped with a default hibernate.properties that point at the EBI test database. More details are given below.
 
-##The Core Package
+##Programmatic Access: The Core Module
+the myequivalents-core can be used to access the myequivalents service in a programmatic way. As mentioned above, this type of access imply that you have connection details to the myequivalents database, which you'll need to configure in your own Java projects.
+
+###Linking via Maven
+If you use Maven, as we recommend, the details are as follow.
+* Use the repository TODO
+* Declare the core dependency: 
+
+`<dependency>
+  <groupId>uk.ac.ebi.fg</groupId>
+  <artifactId>myequivalents-core</artifactId>
+  <version>0.0.1-SNAPSHOT</version><!-- or the last version! -->
+</dependency>`
+
+* Put a proper hibernate.properties in your project. This is usually located into src/main/resources or src/test/resources. An example copy of such file can be taken from the binary build for the myequivalents-cmdline module (the .zip that is created in target after 'mvn package').
+
+###Linking as a .jar
+You you don't use Maven as a building system for your projects, you can do what follows. 
+* Download the .jar from TODO, or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be in myequivalents-core/target/).
+* Define a proper hibernate.properties file for your project, as explained above, and put it in the classpath. 
+
+###Using the Managers
+The programmatic entry point for the myequivalents system is the `uk.ac.ebi.fg.myequivalents.managers` package and the managers defined in this package. Here, we report code snippets taken from the JUnit tests. 
+
+Defining a new service:
+
