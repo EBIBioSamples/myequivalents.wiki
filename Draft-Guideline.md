@@ -42,11 +42,13 @@ If you use Maven, as we recommend, the details are as follow.
 * Use the repository TODO
 * Declare the core dependency: 
 
-`<dependency>
+<code>
+<dependency>
   <groupId>uk.ac.ebi.fg</groupId>
   <artifactId>myequivalents-core</artifactId>
   <version>0.0.1-SNAPSHOT</version><!-- or the last version! -->
-</dependency>`
+</dependency>
+</code>
 
 * Put a proper hibernate.properties in your project. This is usually located into src/main/resources or src/test/resources. An example copy of such file can be taken from the binary build for the myequivalents-cmdline module (the .zip that is created in target after 'mvn package').
 
