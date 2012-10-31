@@ -62,3 +62,4 @@ The programmatic entry point for the myequivalents system is the `uk.ac.ebi.fg.m
 
 Defining a new service:
 
+TO BE CONTINUED
