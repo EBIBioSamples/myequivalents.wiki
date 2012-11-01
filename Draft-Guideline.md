@@ -173,7 +173,7 @@ Once you explode such zip, you'll have the myeq.sh, the starting point for all t
 
 You should edit such .properties and make it to point at a relational database where myequivalents store entity mappings and related information. So far, we have tested myequivalents with HSQL, H2, Oracle. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myequivalents project and the command line tool.
 
-##Syntax
+###Syntax
 
 ```text
 16:17:44 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$ ./myeq.sh 
