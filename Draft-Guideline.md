@@ -12,7 +12,7 @@
 		- [Using the Managers](#using-the-managers)
 	- [The Command Line Access](#the-command-line-access)
 		- [Building the command line binary](#building-the-command-line-binary)
-	- [Syntax](#syntax)
+		- [Syntax](#syntax)
 
 #Provisional guideline to myequivalents software
 
