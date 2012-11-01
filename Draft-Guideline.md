@@ -159,7 +159,7 @@ You should edit such .properties and make it to point at a relational database w
 
 ##Syntax
 
-```
+```text
 16:17:44 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$ ./myeq.sh 
 
 
