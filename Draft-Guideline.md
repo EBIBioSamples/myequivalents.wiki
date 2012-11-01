@@ -61,7 +61,7 @@ You you don't use Maven as a building system for your projects, you can do what 
 The programmatic entry point for the myequivalents system is the `uk.ac.ebi.fg.myequivalents.managers` package and the managers defined in this package. Here, we report code snippets taken from the JUnit tests. 
 
 **Defining a new service**
-<code>
+```java
 serviceMgr = new ServiceManager ();
 service1 = new Service ( "test.testservmgr.service1", "testservmgr.someType1", "A Test Service 1", "The Description of a Test Service 1" );
 service1.setUriPrefix ( "http://somewhere.in.the.net/testservmgr/service1/" );
@@ -80,4 +80,4 @@ service1.setRepository ( repo1 );
 service2 = new Service (...);
 
 serviceMgr.storeServices ( service1, service2 );
-</code>
+```
