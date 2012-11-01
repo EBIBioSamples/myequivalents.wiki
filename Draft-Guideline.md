@@ -230,4 +230,6 @@ Java Finished. Quitting the Shell Too.
 16:17:56 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$
 ```
 
-***Please note***: the URIs form to specify an entity is not supported yet.
+**Please note**: the URIs form to specify an entity is not supported yet.
+
+TO BE CONTINUED
