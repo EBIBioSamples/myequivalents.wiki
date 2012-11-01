@@ -147,4 +147,85 @@ for ( Bundle bset: result.getBundles () )
 
 Note that there is an EntityMappingManager interface and the implementation to be used for programmatic access (BaseEntityMappingManager). This is not the case for ServiceManager, however we plan to adopt the same approach in future versions and also to introduce the factory pattern. 
 
-##The Command Line Interface
+##The Command Line Access
+The functionality in the core module is accessible via a command line too, with pretty much a 1-1 mapping between the methods in the managers and line commands.
+
+###Building the command line binary
+if you issue 'mvn package' or 'mvn install' from the root level of the source package, you'll find the command line tool in myequivalents-cmdline/target/myequivalents_shell_*.zip.
+
+Once you explode such zip, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as hibernate.properties. 
+
+You should edit such .properties and make it to point at a relational database where myequivalents store entity mappings and related information. So far, we have tested myequivalents with HSQL, H2, Oracle. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myequivalents project and the command line tool.
+
+##Syntax
+
+```
+16:17:44 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$ ./myeq.sh 
+
+
+
+ *** The MyEquivalents Command Line Interface ***
+
+Command-line access to several functions in the MyEquivalents Infrastructure.
+
+General Syntax:
+
+ myeq.sh <command> [options]
+
+Available Commands: 
+
+ service store [xml-file]
+   Creates/Updates service definitions and related entities (service-collections, repositories)
+   Reads from the standard input if the file is omitted. See the documentation and tests for the XML format to use.
+
+ service delete name...
+   Deletes services, identified by their symbolic names
+   Will generate an error if any of the service is being referred by some other entity.
+
+ service get name...
+   Gets service info, services identified by name
+
+ service-collection delete name...
+   Deletes service-collections, identified by their symbolic names
+   Will generate an error if any of the service is being referred by some other entity.
+
+ service-collection get name...
+   Gets service-collection info, service-collection identified by name
+
+ repository delete name...
+   Deletes repositories, identified by their symbolic names
+   Will generate an error if any of the repository is being referred by some other entity.
+
+ repository get name...
+   Gets repository info, repositories identified by name
+
+ mapping store <service:accession|uri>...
+   Creates mappings between entities, which have to be listed as pairs of identifiers
+
+ mapping store-bundle <service:accession|uri>...
+   Maps all the specified entities together, entities have to be listed as pairs of identifiers
+
+ mapping delete <service:accession|uri>...
+   Deletes mappings between entities, which have to be listed as pairs of identifiers
+
+ mapping delete-entity <service:accession|uri>...
+   Deletes entities from any mapping they are involved in, entities have to be listed as pairs of identifiers
+
+ mapping get <service:accession|uri>...
+   Fetches entity mappings
+
+ --help
+   Prints this help message
+
+Options:
+  -f,--format <out-format>    The result output format. ** ONLY 'xml' IS SUPPORTED IN THIS VERSION
+  -h,--help                   Prints this help message
+  -r,--raw                    Returns a raw result, i.e., with just the mappings and no details
+                              about services/service-collections/repositories
+
+16:17:54.316 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+
+The End. Quitting Java with exit code 1.
+Java Finished. Quitting the Shell Too.
+16:17:56 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$
+```
