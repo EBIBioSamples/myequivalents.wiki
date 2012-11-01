@@ -108,7 +108,7 @@ String xml =
 serviceMgr.storeServicesFromXML ( new StringReader ( xml ) );
 ```
 
-***Fetching services by name***
+**Fetching services by name**
 ```java
 ServiceSearchResult result = serviceMgr.getServices ( 
   "test.testservmgr.service6", "test.testservmgr.service7", "test.testservmgr.service8" );
@@ -120,4 +120,31 @@ ServiceSearchResult contains further methods to get the service-collections and 
 
 ServiceManager can also be used to lookup service-collections ( getServiceCollections() ) and repositories( getRepositories() ) by name.
 
+ServiceManager also contains methods to delete services ( deleteServices() ) and related objects.
 
+**Storing mappings**
+```java
+EntityMappingManager emMgr = new BaseEntityMappingManager ();
+// bundle b1 ( (s1, b1.1) (s2, b1.2) (s1, b1.3)
+// bundle b2 ( (s2, b2.1) (s3, b2.2) )
+emMgr.storeMappingBundle ( 
+  service1.getName () + ":b1.1", service2.getName () + ":b1.2", service1.getName () + ":b1.3" );
+emMgr.storeMappings ( 
+  service2.getName () + ":b2.1", service3.getName () + ":b2.2"
+);
+```
+
+**Fetching mappings***
+```java
+EntityMappingSearchResult result = emMgr.getMappings ( 
+  false, service1.getName () + ":b1.3", service3.getName () + ":b2.2" 
+);
+
+for ( Bundle bset: result.getBundles () )
+  for ( Entity entity: bset.getEntities () )
+    // entity.getService() and entity.getAccession()
+```
+
+Note that there is an EntityMappingManager interface and the implementation to be used for programmatic access (BaseEntityMappingManager). This is not the case for ServiceManager, however we plan to adopt the same approach in future versions and also to introduce the factory pattern. 
+
+##The Command Line Interface
