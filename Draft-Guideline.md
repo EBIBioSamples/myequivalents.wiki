@@ -1,19 +1,3 @@
-**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
-
-- [Provisional guideline to myequivalents software](#provisional-guideline-to-myequivalents-software)
-	- [Intro](#intro)
-	- [Current Status](#current-status)
-	- [Architecture](#architecture)
-	- [Building the Software](#building-the-software)
-		- [Database Profiles](#database-profiles)
-	- [Programmatic Access: The Core Module](#programmatic-access:-the-core-module)
-		- [Linking via Maven](#linking-via-maven)
-		- [Linking as a .jar](#linking-as-a-jar)
-		- [Using the Managers](#using-the-managers)
-	- [The Command Line Access](#the-command-line-access)
-		- [Building the command line binary](#building-the-command-line-binary)
-		- [Syntax](#syntax)
-
 #Provisional guideline to myequivalents software
 
 This guide documents the current version of myequivalents. We expect to change and extend the code, so you should expect changes in these instructions too.
