@@ -62,7 +62,6 @@ The programmatic entry point for the myequivalents system is the `uk.ac.ebi.fg.m
 
 **Defining a new service**
 ```java
-serviceMgr = new ServiceManager ();
 service1 = new Service ( "test.testservmgr.service1", "testservmgr.someType1", "A Test Service 1", "The Description of a Test Service 1" );
 service1.setUriPrefix ( "http://somewhere.in.the.net/testservmgr/service1/" );
 service1.setUriPattern ( 
@@ -79,5 +78,46 @@ service1.setRepository ( repo1 );
 
 service2 = new Service (...);
 
+serviceMgr = new ServiceManager ();
 serviceMgr.storeServices ( service1, service2 );
 ```
+
+Service-related information can also be uploaded by using XML, pretty much the same way you do with the command line: 
+
+```java
+String xml =
+"<service-items>\n" +
+"  <services>\n" +
+"    <service uri-pattern='http://somewhere.in.the.net/testservmgr/service6/someType1/${accession}'\n" + 
+"           uri-prefix='http://somewhere.in.the.net/testservmgr/service6/'\n" + 
+"           entity-type='testservmgr.someType1' title='A Test Service 6' name='test.testservmgr.service6'>\n" +
+"      <description>The Description of a Test Service 6</description>\n" + 
+"    </service>\n" + 
+"    <service entity-type='testservmgr.someType7' title='A Test Service 7' name='test.testservmgr.service7'" +
+"           repository-name = 'test.testservmgr.repo1'" +
+"           service-collection-name = 'test.testservmgr.serviceColl1'>\n" +
+"      <description>The Description of a Test Service 7</description>\n" +
+"    </service>\n" +
+"    <service uri-prefix='http://somewhere-else.in.the.net/testservmgr/service8/'\n" +
+"             entity-type='testservmgr.someType2' title='A Test Service 8' name='test.testservmgr.service8'>\n" + 
+"      <description>The Description of a Test Service 8</description>\n" + 
+"    </service>\n" +
+"  </services>\n" +
+"</service-items>";
+
+serviceMgr.storeServicesFromXML ( new StringReader ( xml ) );
+```
+
+***Fetching services by name***
+```java
+ServiceSearchResult result = serviceMgr.getServices ( 
+  "test.testservmgr.service6", "test.testservmgr.service7", "test.testservmgr.service8" );
+for ( Service service: result.getServices () )
+  // service object accessible here
+```
+
+ServiceSearchResult contains further methods to get the service-collections and repositories linked to the services found.
+
+ServiceManager can also be used to lookup service-collections ( getServiceCollections() ) and repositories( getRepositories() ) by name.
+
+
