@@ -176,7 +176,7 @@ You should edit such .properties and make it to point at a relational database w
 ###Syntax
 
 ```text
-16:17:44 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$ ./myeq.sh 
+$ ./myeq.sh --help
 
 
 
@@ -292,3 +292,63 @@ $
 ```
 
 As explained elsewhere, a bundle is a set of entities which are all related one each other (i.e., a partition class).
+
+
+**Fetching a mapping**
+$ ./myeq.sh mapping get test.testmain.service6:fooacc1 
+11:25:37.149 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<mappings>
+    <services>
+        <service xsi:type="service" entity-type="testmain.someType7" repository-name="test.testmain.repo1" service-collection-name="test.testmain.serviceColl1" name="test.testmain.service7" title="A Test Service 7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <description>The Description of a Test Service 7</description>
+        </service>
+        <service xsi:type="service" entity-type="testmain.someType1" uri-prefix="http://somewhere.in.the.net/testmain/service6/" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <description>The Description of a Test Service 6</description>
+        </service>
+        <service xsi:type="service" entity-type="testmain.someType2" uri-prefix="http://somewhere-else.in.the.net/testmain/service8/" repository-name="test.testmain.addedRepo1" name="test.testmain.service8" title="A Test Service 8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <description>The Description of a Test Service 8</description>
+        </service>
+    </services>
+    <repositories>
+        <repository name="test.testmain.addedRepo1">
+            <description>A test Added Repo 1</description>
+        </repository>
+        <repository name="test.testmain.repo1">
+            <description>A Test Repo 1</description>
+        </repository>
+    </repositories>
+    <service-collections>
+        <service-collection name="test.testmain.serviceColl1" title="Added Test SC 1">
+            <description>A test Service Collection 1</description>
+        </service-collection>
+    </service-collections>
+    <bundles>
+        <bundle>
+            <entity xsi:type="entity" accession="fooacc1" service-name="test.testmain.service6" uri="http://somewhere.in.the.net/testmain/service6/someType1/fooacc1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+            <entity xsi:type="entity" accession="fooacc3" service-name="test.testmain.service8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+            <entity xsi:type="entity" accession="fooacc2" service-name="test.testmain.service8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+            <entity xsi:type="entity" accession="fooacc4" service-name="test.testmain.service7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        </bundle>
+    </bundles>
+</mappings>
+
+Mapping(s) Fetched
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+$ 
+```
+
+Using the --raw option, you will get a shorter XML, where the service-related information is omitted.
+
+##The Web Service Interface
+###Setting up the service side
+A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
+* go to the root source folder and issue 'mvn -P... install', as explained above. 
+* cd myequivalents-web and issue 'mvn jetty:run' 
+
+If you don't notice any error message in the output of such command, you should be able to check that the service is up and running by means of any web browser. For instance, a URL that should work is [this](http://localhost:8080/ws/mapping/get?entity=test.testweb.service7:acc1), which gets some test data stored when you trigger the Jetty plug-in (the database is untouched empty when you deploy the .war file, unless you pass uk.ac.ebi.fg.myequivalents.test_flag=true to the JVM). The browser should show the same XML reported in the examples above.
+
+
+
