@@ -248,4 +248,47 @@ Java Finished. Quitting the Shell Too.
 
 **Please note**: the URIs form to specify an entity is not supported yet.
 
-TO BE CONTINUED
+###Usage examples
+**Storing a service**
+```text
+$ ./myeq.sh service store examples/foo_services.xml
+11:05:41.782 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+
+Services Updated
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+$ 
+```
+
+The file [foo_services.xml](https://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/foo_services.xml) contains the same XML-based definitions used in the examples above.
+
+Stored service can be inspected with 'service get' (the same type of XML is returned).
+
+
+**Storing a mapping**
+
+```text
+$ ./myeq.sh mapping store test.testmain.service6:fooacc1 test.t:fooacc2 test.testmain.service8:fooacc3 test.testmain.service7:fooacc4
+11:18:15.699 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+
+Mapping(s) Updated
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+$ 
+```
+
+**Storing a bundle**
+```text
+$ ./myeq.sh mapping store-bundle test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3
+11:13:22.624 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+
+Bundle(s) Updated
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+$ 
+```
+
+As explained elsewhere, a bundle is a set of entities which are all related one each other (i.e., a partition class).
