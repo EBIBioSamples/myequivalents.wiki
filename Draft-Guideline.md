@@ -295,6 +295,7 @@ As explained elsewhere, a bundle is a set of entities which are all related one 
 
 
 **Fetching a mapping**
+```xml
 $ ./myeq.sh mapping get test.testmain.service6:fooacc1 
 11:25:37.149 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -349,6 +350,3 @@ A very simple way to run the server component for the web service is to run it v
 * cd myequivalents-web and issue 'mvn jetty:run' 
 
 If you don't notice any error message in the output of such command, you should be able to check that the service is up and running by means of any web browser. For instance, a URL that should work is [this](http://localhost:8080/ws/mapping/get?entity=test.testweb.service7:acc1), which gets some test data stored when you trigger the Jetty plug-in (the database is untouched empty when you deploy the .war file, unless you pass uk.ac.ebi.fg.myequivalents.test_flag=true to the JVM). The browser should show the same XML reported in the examples above.
-
-
-
