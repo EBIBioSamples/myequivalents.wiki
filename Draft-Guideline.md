@@ -13,6 +13,12 @@
 	- [The Command Line Access](#the-command-line-access)
 		- [Building the command line binary](#building-the-command-line-binary)
 		- [Syntax](#syntax)
+		- [Usage examples](#usage-examples)
+	- [The Web Service Interface](#the-web-service-interface)
+		- [Preparing the web service](#preparing-the-web-service)
+		- [Setting up into an application server](#setting-up-into-an-application-server)
+		- [Deploying in Tomcat using the Maven-Tomcat plugin](#deploying-in-tomcat-using-the-maven-tomcat-plugin)
+	- [The web service client](#the-web-service-client)
 
 #Provisional guideline to myequivalents software
 
