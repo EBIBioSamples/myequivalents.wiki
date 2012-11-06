@@ -43,7 +43,7 @@ In the following sections we give details on how to use the above components.
 
 ##Building the Software
 As said above, the software is based on Java and Maven. You can build it from scratch the following way.
-* Clone [myequivalents github repository] (http://github.com/EBIBioSamples/myequivalents)
+* Clone the [myequivalents github repository] (http://github.com/EBIBioSamples/myequivalents)
 * cd to the root level and issue 'mvn install'
 
 The command line package will be available as a zip into myequivalents/target, the web service client will be available as a jar in myequivalents-wscli/target, the web service will be available as a war file in myequivalents-web/target.
@@ -390,6 +390,7 @@ The client can be used as shown in the JUnit tests:
 // /ws is the prefix configured by myequivalents-web/src/main/webapp/WEB-INF/web.xml 
 // and in most cases there is no need to change that
 EntityMappingManager mmgr = new EntityMappingWSClient ( "http://www.yourserver.net:8080/myequivalents/ws" );
+
 EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:foo" );
 // EntityMappingSearchResult is the same class shown in the other examples above
 ```
