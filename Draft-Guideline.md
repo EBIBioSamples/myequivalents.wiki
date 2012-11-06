@@ -388,4 +388,4 @@ EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.servi
 // EntityMappingSearchResult is the same class shown in the other examples above
 ```
 
-As you can see the syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings service is implemented.
+As you can see, the syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings service is implemented.
