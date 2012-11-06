@@ -367,7 +367,24 @@ export CLASSPATH="$CLASSPATH:$TOMCATDIR/conf"
 $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
 ```
 * Start or run the server, e.g. 'cd $TOMCAT_HOME/bin; ./catalina.sh run'
-* You should be able to see some result at [this URL](http://localhost:8080/myequivalents-web_0.0.1-SNAPSHOT/ws/mapping/get?entity=test.testweb.service7:acc1)
+* You should be able to see some result via an [URL like this](http://localhost:8080/myequivalents-web_0.0.1-SNAPSHOT/ws/mapping/get?entity=test.testweb.service7:acc1)
 
-You can change the web application root '/myequivalents-web_0.0.1-SNAPSHOT' by changing the name of the .war file mentioned above. TODO: I could not find a way to detach this name from the file name in Tomcat.
+You can change the web application root '/myequivalents-web_XXX' by changing the name of the .war file mentioned above. TODO: I could not find a way to detach this name from the file name in Tomcat.
 
+###Deploying in Tomcat using the Maven-Tomcat plugin
+TODO, not properly configured yet
+
+
+##The web service client
+This is the Maven module myequivalents-wscli. You can link this module into your project the same way one can use the core package, explained above, the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
+
+The client can be used as shown in the JUnit tests: 
+```java
+// /myequivalents is the application name (see previous section)
+// /ws is the prefix configured by myequivalents-web/src/main/webapp/WEB-INF/web.xml and in most cases there is no need to change that
+EntityMappingManager mmgr = new EntityMappingWSClient ( "http://www.yourserver.net:8080/myequivalents/ws" );
+EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:foo" );
+// EntityMappingSearchResult is the same class shown in the other examples above
+```
+
+As you can see the syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings service is implemented.
