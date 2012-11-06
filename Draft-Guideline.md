@@ -344,7 +344,7 @@ $
 Using the --raw option, you will get a shorter XML, where the service-related information is omitted.
 
 ##The Web Service Interface
-###Setting up the service side
+###Preparing the web service
 A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
 * go to the root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
 * cd myequivalents-web and issue 'mvn -P... jetty:run' 
@@ -353,7 +353,7 @@ If you don't notice any error message in the output of such command, you should 
 
 You can keep the Mavne/Jetty instance running and use it to test the web service client (see below).
 
-###Setting up the web service web application into an application server
+###Setting up into an application server
 You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find a file like 'myequivalents-web_XXXX.war'. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
 * Copy the .war file into TOMCAT_HOME/webapps
 * Copy a suitable hibernate.properties file (e.g. the one in test-classes) into TOMCAT_HOME/conf
@@ -381,7 +381,8 @@ This is the Maven module myequivalents-wscli. You can link this module into your
 The client can be used as shown in the JUnit tests: 
 ```java
 // /myequivalents is the application name (see previous section)
-// /ws is the prefix configured by myequivalents-web/src/main/webapp/WEB-INF/web.xml and in most cases there is no need to change that
+// /ws is the prefix configured by myequivalents-web/src/main/webapp/WEB-INF/web.xml 
+// and in most cases there is no need to change that
 EntityMappingManager mmgr = new EntityMappingWSClient ( "http://www.yourserver.net:8080/myequivalents/ws" );
 EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:foo" );
 // EntityMappingSearchResult is the same class shown in the other examples above
