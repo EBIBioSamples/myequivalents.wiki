@@ -111,7 +111,7 @@ serviceMgr = new ServiceManager ();
 serviceMgr.storeServices ( service1, service2 );
 ```
 
-Service-related information can also be uploaded by using XML, pretty much the same way you do with the command line: 
+Service-related information can also be uploaded by using XML, pretty much the same way you do with the command line (see below): 
 
 ```java
 String xml =
@@ -145,8 +145,6 @@ for ( Service service: result.getServices () )
   // service object accessible here
 ```
 
-ServiceSearchResult contains further methods to get the service-collections and repositories linked to the services found.
-
 ServiceManager can also be used to lookup service-collections ( getServiceCollections() ) and repositories( getRepositories() ) by name.
 
 ServiceManager also contains methods to delete services ( deleteServices() ) and related objects.
@@ -154,10 +152,15 @@ ServiceManager also contains methods to delete services ( deleteServices() ) and
 **Storing mappings**
 ```java
 EntityMappingManager emMgr = new BaseEntityMappingManager ();
+
 // bundle b1 ( (s1, b1.1) (s2, b1.2) (s1, b1.3)
 // bundle b2 ( (s2, b2.1) (s3, b2.2) )
+
+// Stores a whole equivalence class (a bundle)
 emMgr.storeMappingBundle ( 
   service1.getName () + ":b1.1", service2.getName () + ":b1.2", service1.getName () + ":b1.3" );
+
+// Store a pair of entities that are linked together (i.e., are equivalent)
 emMgr.storeMappings ( 
   service2.getName () + ":b2.1", service3.getName () + ":b2.2"
 );
@@ -165,6 +168,7 @@ emMgr.storeMappings (
 
 **Fetching mappings***
 ```java
+// Fetches all the bundles each of the parameter entities belongs to
 EntityMappingSearchResult result = emMgr.getMappings ( 
   false, service1.getName () + ":b1.3", service3.getName () + ":b2.2" 
 );
@@ -174,7 +178,7 @@ for ( Bundle bset: result.getBundles () )
     // entity.getService() and entity.getAccession()
 ```
 
-Note that there is an EntityMappingManager interface and the implementation to be used for programmatic access (BaseEntityMappingManager). This is not the case for ServiceManager, however we plan to adopt the same approach in future versions and also to introduce the factory pattern. 
+Note that there is an EntityMappingManager interface and the implementation to be used for programmatic access (BaseEntityMappingManager). While this is not the case for ServiceManager, where there is not an interface separated by its implementation,we plan to adopt the same approach in future versions and also to introduce the factory pattern. 
 
 ##The Command Line Access
 The functionality in the core module is accessible via a command line too, with pretty much a 1-1 mapping between the methods in the managers and line commands.
@@ -281,8 +285,10 @@ Stored service can be inspected with 'service get' (the same type of XML is retu
 
 **Storing a mapping**
 
+This creates two pairs of equivalent entities:
+
 ```text
-$ ./myeq.sh mapping store test.testmain.service6:fooacc1 test.t:fooacc2 test.testmain.service8:fooacc3 test.testmain.service7:fooacc4
+$ ./myeq.sh mapping store test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3 test.testmain.service7:fooacc4
 11:18:15.699 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 Mapping(s) Updated
@@ -293,6 +299,9 @@ $
 ```
 
 **Storing a bundle**
+
+This creates a whole set of entities that are equivalent each other:
+
 ```text
 $ ./myeq.sh mapping store-bundle test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3
 11:13:22.624 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
@@ -303,9 +312,6 @@ The End. Quitting Java with exit code 0.
 Java Finished. Quitting the Shell Too.
 $ 
 ```
-
-As explained elsewhere, a bundle is a set of entities which are all related one each other (i.e., a partition class).
-
 
 **Fetching a mapping**
 ```xml
@@ -354,9 +360,11 @@ Java Finished. Quitting the Shell Too.
 $ 
 ```
 
-Using the --raw option, you will get a shorter XML, where the service-related information is omitted.
+Using the --raw option, you will get a shorter XML, where the service-related information (i.e., the `<service>` block on top of the XML above) is omitted.
+
 
 ##The Web Service Interface
+
 ###Preparing the web service
 A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
 * go to the root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
