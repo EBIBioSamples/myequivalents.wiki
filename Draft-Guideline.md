@@ -370,34 +370,35 @@ A very simple way to run the server component for the web service is to run it v
 * go to the root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
 * cd myequivalents-web and issue 'mvn -P... jetty:run' 
 
-If you don't notice any error message in the output of such command, you should be able to check that the service is up and running by means of any web browser. For instance, a URL that should work is [this](http://localhost:8080/ws/mapping/get?entity=test.testweb.service7:acc1), which gets some test data stored when you trigger the Jetty plug-in (the database is untouched empty when you deploy the .war file, unless you pass uk.ac.ebi.fg.myequivalents.test_flag=true to the JVM). The browser should show the same XML reported in the examples above.
+If you don't notice any error message in the output of such command, you should be able to check that the service is up and running by means of any web browser. For instance, a URL that should work is [this](http://localhost:8080/ws/mapping/get?entity=test.testweb.service7:acc1), which gets some test data stored when you trigger the Jetty plug-in (the database is untouched  when you deploy the .war file, unless you pass uk.ac.ebi.fg.myequivalents.test_flag=true to the JVM). The browser should show the same XML reported in the examples above.
 
-You can keep the Mavne/Jetty instance running and use it to test the web service client (see below).
+You can keep the Maven/Jetty instance running and use it to test the web service client (see below).
 
 ###Setting up into an application server
-You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find a file like 'myequivalents-web_XXXX.war'. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
+You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find a file like 'myequivalents-web_XXXX.war' in target/. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
 * Copy the .war file into TOMCAT_HOME/webapps
 * Copy a suitable hibernate.properties file (e.g. the one in test-classes) into TOMCAT_HOME/conf
-* create a setenv.sh (or setenv.bat) file that tells Tomcat to include conf/ into the Java class path: 
+* create a setenv.sh (setenv.bat under windows) file that tells Tomcat to include conf/ into the Java class path: 
 ```bash
+# setenv.sh
 TOMCATDIR=$(dirname "$0")/..
 export CLASSPATH="$CLASSPATH:$TOMCATDIR/conf"
 ```
-* If you want test-data loaded into the myequivalents database, issue (under Bash shell):
+* If you want test-data loaded into the myequivalents database, type (under Bash shell):
 ```bash
 $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
 ```
 * Start or run the server, e.g. 'cd $TOMCAT_HOME/bin; ./catalina.sh run'
-* You should be able to see some result via an [URL like this](http://localhost:8080/myequivalents-web_0.0.1-SNAPSHOT/ws/mapping/get?entity=test.testweb.service7:acc1)
+* You should be able to see some mappings via an [URL like this](http://localhost:8080/myequivalents-web_0.0.1-SNAPSHOT/ws/mapping/get?entity=test.testweb.service7:acc1)
 
-You can change the web application root '/myequivalents-web_XXX' by changing the name of the .war file mentioned above. TODO: I could not find a way to detach this name from the file name in Tomcat.
+You can change the web application root '/myequivalents-web_XXX' by changing the name of the .war file mentioned above. [TODO: I could not find a way to detach this name from the file name in Tomcat]
 
 ###Deploying in Tomcat using the Maven-Tomcat plugin
 TODO, not properly configured yet
 
 
 ##The web service client
-This is the Maven module myequivalents-wscli. You can link this module into your project the same way one can use the core package, explained above, the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
+This is the Maven module myequivalents-wscli. You can link this module into your project the same way shown above about the core package, the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
 
 The client can be used as shown in the JUnit tests: 
 ```java
@@ -406,8 +407,8 @@ The client can be used as shown in the JUnit tests:
 // and in most cases there is no need to change that
 EntityMappingManager mmgr = new EntityMappingWSClient ( "http://www.yourserver.net:8080/myequivalents/ws" );
 
-EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:foo" );
+EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:acc2" );
 // EntityMappingSearchResult is the same class shown in the other examples above
 ```
 
-As you can see, the syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings service is implemented.
+As you can see, the requests syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings request is implemented.
