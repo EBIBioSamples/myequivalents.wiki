@@ -16,8 +16,9 @@
 		- [Usage examples](#usage-examples)
 	- [The Web Service Interface](#the-web-service-interface)
 		- [Preparing the web service](#preparing-the-web-service)
-		- [Setting up into an application server](#setting-up-into-an-application-server)
-		- [Deploying in Tomcat using the Maven-Tomcat plugin](#deploying-in-tomcat-using-the-maven-tomcat-plugin)
+		- [Setting up into an application server, Tomcat](#setting-up-into-an-application-server-tomcat)
+- [setenv.sh](#setenvsh)
+		- [Setting up into an application server, non Tomcat](#setting-up-into-an-application-server-non-tomcat)
 	- [The web service client](#the-web-service-client)
 
 #Provisional guideline to myequivalents software
