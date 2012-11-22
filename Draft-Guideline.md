@@ -375,7 +375,7 @@ If you don't notice any error message in the output of such command, you should 
 You can keep the Maven/Jetty instance running and use it to test the web service client (see below).
 
 ###Setting up into an application server
-You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find a file like 'myequivalents-web_XXXX.war' in target/. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
+You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find the file 'myequivalents.war' in target/. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
 * Copy the .war file into TOMCAT_HOME/webapps
 * Copy a suitable hibernate.properties file into TOMCAT_HOME/conf. You can prepare the myequivalents-web module with suitable Maven profiles (include one that has not the test.* prefix) and use the result in target/classes/hibernate.properties.
 * create a setenv.sh (setenv.bat under windows) file that tells Tomcat to include conf/ into the Java class path: 
@@ -391,7 +391,7 @@ $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
 * Start or run the server, e.g. 'cd $TOMCAT_HOME/bin; ./catalina.sh run'
 * You should be able to see some mappings via an [URL like this](http://localhost:8080/myequivalents-web_0.0.1-SNAPSHOT/ws/mapping/get?entity=test.testweb.service7:acc1)
 
-You can change the web application root '/myequivalents-web_XXX' by changing the name of the .war file mentioned above. [TODO: I could not find a way to detach this name from the file name in Tomcat]
+You can change the web application root '/myequivalents' by changing the name of the .war file mentioned above. [TODO: I could not find a way to detach this path from the file name in Tomcat, so they are always the same, which means it's not recommended you change the .war file name].
 
 ###Deploying in Tomcat using the Maven-Tomcat plugin
 TODO, not properly configured yet
