@@ -377,7 +377,7 @@ You can keep the Maven/Jetty instance running and use it to test the web service
 ###Setting up into an application server
 You can make the .war file to be used in your web application server by issuing 'mvn -P... package', you'll find a file like 'myequivalents-web_XXXX.war' in target/. We'll show how to setup this file and related configuration files into the Tomcat Server (version 7) and assuming you're using the Bash shell, such steps should be similar in other environments. 
 * Copy the .war file into TOMCAT_HOME/webapps
-* Copy a suitable hibernate.properties file (e.g. the one in test-classes) into TOMCAT_HOME/conf
+* Copy a suitable hibernate.properties file into TOMCAT_HOME/conf. You can prepare the myequivalents-web module with suitable Maven profiles (include one that has not the test.* prefix) and use the result in target/classes/hibernate.properties.
 * create a setenv.sh (setenv.bat under windows) file that tells Tomcat to include conf/ into the Java class path: 
 ```bash
 # setenv.sh
