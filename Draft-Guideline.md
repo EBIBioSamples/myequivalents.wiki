@@ -17,7 +17,6 @@
 	- [The Web Service Interface](#the-web-service-interface)
 		- [Preparing the web service](#preparing-the-web-service)
 		- [Setting up into an application server, Tomcat](#setting-up-into-an-application-server-tomcat)
-- [setenv.sh](#setenvsh)
 		- [Setting up into an application server, non Tomcat](#setting-up-into-an-application-server-non-tomcat)
 	- [The web service client](#the-web-service-client)
 
