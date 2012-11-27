@@ -68,7 +68,15 @@ the myequivalents-core can be used to access the myequivalents service in a prog
 
 ###Linking via Maven
 If you use Maven, as we recommend, the details are as follow.
-* Use the repository [TODO, not deployed in a stable repo yet]
+* Use the EBI repository in your Maven's POM:
+```xml
+<repository>
+  <id>ebi-repo</id>
+  <name>EBI repo</name>
+  <url>http://www.ebi.ac.uk/~maven/m2repo</url>
+</repository>
+```
+
 * Declare the core dependency: 
 
 ```xml
