@@ -90,8 +90,9 @@ If you use Maven, as we recommend, the details are as follow.
 * Put a proper hibernate.properties in your project. This is usually located into src/main/resources or src/test/resources. An example copy of such file can be taken from the binary build for the myequivalents-cmdline module (the .zip that is created in target after 'mvn package'). Parameterised versions of such file are in the core module itself.
 
 ###Linking as a .jar
-You you don't use Maven as a building system for your projects, you can do what follows. 
-* Download the .jar from TODO, or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be in myequivalents-core/target/).
+We do not officially support builds outside Maven, but in case that is your case, the following should work.
+* Download the .jar from [here](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-core/0.0/myequivalents-core-0.0.jar) (change the version to a proper value), or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be in myequivalents-core/target/).
+  * Note that this jar contains only the MyEquivalents core functionality and not 3rd party dependencies, which you can list from the POM at the same URL. If you want a .jar containing all that is needed, build the command-line module and get myequivalents_deps.jar from the target/ directory.
 * Define a proper hibernate.properties file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
 
 ###Using the Managers
