@@ -386,13 +386,6 @@ You can keep the Maven/Jetty instance running and use it to test the web service
 ###Setting up into an application server, Tomcat
 * Build the war, issuing 'mvn -P... package' from either the top level or the myequivalents-web module. See above for details about Maven profiles. 
 * from myequivalents-web, run ./deploy2tomcat.sh <TOMCAT_HOME>. This assumes you're under some Unix system or using an equivalent environment (e.g., Cygnus). The script will copy the generated .war file and the hibernate.properties that corresponds to the database profile selected with -P. The script asks if you want to replace existing files.
-* create a setenv.sh (setenv.bat under windows) file that tells Tomcat to include conf/ into the Java class path: 
-```bash
-# setenv.sh
-TOMCATDIR=$(dirname "$0")/..
-export CLASSPATH="$CLASSPATH:$TOMCATDIR/conf"
-```
-Clearly, this step is only required once.
 * If you want test-data loaded into the myequivalents database, type (under Bash shell):
 ```bash
 $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
@@ -405,8 +398,13 @@ You can change the web application root '/myequivalents' by changing the name of
 ###Setting up into an application server, non Tomcat
 Although we officially support Jetty and Tomcat only, the generated web application should work with any standard Java application server. What you need to do is: 
 * Copy the .war into a proper destination
-* Make hibernate.properties visible to the Java CLASSPATH that the server is run with
-* If you want test data, set the Java option uk.ac.ebi.fg.myequivalents.test_flag=true  
+* Create a configuration directory named something like myequivalents-conf into an approriate location
+* After having built the myequivalents-web module, as explained above, copy target/classes/hibernate.properties into the configuration directory.
+* Copy context.xml into a location and name approriate for your application server. For instance, into <server_home>/conf/myequivalents.xml. The server should be able to associate this context file to the binary file myequivalents.war.
+* Modify the copy of context.xml that you placed into the server, in order to set the above mentioned configuration directory via the 'myequivalents.config-location' parameter.
+* If you want test data, set the Java option uk.ac.ebi.fg.myequivalents.test_flag=true (in whatever way your server's documentation tell to do so).
+* Restart the server (or deploy myequivalents.war). 
+
 
 ##The web service client
 This is the Maven module myequivalents-wscli. You can link this module into your project the same way shown above about the core package, the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
