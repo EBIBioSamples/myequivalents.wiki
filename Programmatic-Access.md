@@ -36,7 +36,13 @@ We do not officially support builds outside Maven, but in case that is your case
 * Define a proper myeq-manager-config.xml metadata file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
 
 ##Using the Managers
-The programmatic entry point for the myequivalents system is the [uk.ac.ebi.fg.myequivalents.managers](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers) package and the managers defined in this package. Here, we report code snippets taken from the JUnit tests. 
+The following examples are mostly taken from our JUnit tests.
+You should access the myEquivalents system starting from getting the pre-configured manager factory: 
+```java
+ManagerFactory mgrFactory = Resources.getInstance ().getMyEqManagerFactory ();
+```
+
+Once...
 
 **Defining a new service**
 ```java
