@@ -8,7 +8,7 @@ With respect to the slides mentioned above, at the moment the software has these
 * the web service implements only methods to access existing mappings. Storing new mappings or service-related information can only be done via command line or programmatically and only if one has access to the relational database that backs the myequivalents service (see below for a description of the different component types available). The idea is that, for the time being, mapping storage is something restricted to a single organization or to a few people, while accessing existing mappings is someone that can be made accessible to a wider user base. For instance, this is a typical scenario if your organisation has to maintain a cross-reference service.
 
 ## Where to go from here
-* [[Architecture]]
+* (Architecture)
 * [Building the Software](Building-the-MyEquivalents-Software)
 * [Programmatic Access](Programmatic-Access)
 * [The Command Line Access](The-Command-Line-Access)
