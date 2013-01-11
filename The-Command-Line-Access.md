@@ -1,14 +1,13 @@
-##The Command Line Access
 The functionality in the core module is accessible via a command line too, with pretty much a 1-1 mapping between the methods in the managers and line commands.
 
-###Building the command line binary
+##Building the command line binary
 if you issue 'mvn package' or 'mvn install' from the root level of the source package, you'll find the command line tool in myequivalents-cmdline/target/myequivalents_shell_*.zip.
 
 Once you explode such zip, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml). 
 
 As explained in the [programmatic access section](Programmatic-Access), you should edit such metadata file to define a proper back-end to use the command line with and make it to point at a relational database where myEquivalents store entity mappings and related information. So far, we have tested myEquivalents with Oracle, HSQL, H2. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myEquivalents project and the command line tool.
 
-###Syntax
+##Syntax
 
 ```text
 $ ./myeq.sh --help
@@ -83,7 +82,7 @@ Java Finished. Quitting the Shell Too.
 
 **Please note**: the URIs form to specify an entity is not supported yet.
 
-###Usage examples
+##Usage examples
 **Storing a service**
 ```text
 $ ./myeq.sh service store examples/foo_services.xml
