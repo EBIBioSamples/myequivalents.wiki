@@ -1,3 +1,7 @@
+The web service allow you to access the myEquivalents functionality via the HTTP protocol and the REST approach. If your client code is based on Java, we recommend that you use this with the web service client counter-part. 
+
+As for the command line, you can choose the back-end the web service is based on, by changing the Spring metadata file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server. As in other cases, the default version of this file sets up a relational database back-end and an HSQLDB database.
+
 ##Preparing the web service
 A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
 * go to the root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
