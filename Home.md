@@ -9,7 +9,7 @@ With respect to the slides mentioned above, at the moment the software has these
 
 ## Where to go from here
 * [[Architecture]]
-* [Building the Software][[Building-the-MyEquivalents-Software]]
+* [Building the Software](Building-the-MyEquivalents-Software)
 * [Programmatic Access][[Programmatic-Access]]
 * [The Command Line Access][[The-Command-Line-Access]]
 * [The Web Service Client][[The-Web-Service-Client]]
