@@ -5,7 +5,7 @@ As said above, the software is based on Java and Maven. You can build it from sc
 The command line package will be available as a zip into myequivalents/target, the web service client will be available as a jar in myequivalents-wscli/target, the web service will be available as a war file in myequivalents-web/target.
 
 ##Database Profiles
-By default, myEquivalents is shipped with a relational database as backing storage system. While any database compatible with Hibernate (and, hence, JDBC) should be fine, we have only tested Oracle, MySQL and HSQLDB. The database can be configured by either changing files in the installed packages, or by pre-configuring such files during the package build. The latter is based on Maven profiles. There are two types of profiles defined (and definable) in the root POM that affect the building process.
+By default, myEquivalents is shipped with a relational database as backing storage system. Such database can be configured by either changing files in the installed packages, or by pre-configuring such files during the package build. The latter is based on Maven profiles. There are two types of profiles defined (and definable) in the root POM that affect the building process.
 
 Profiles named test.* are database configurations used for JUnit tests (or other types of tests). Usually these configuration are not included on the main build of a module (e.g., a .jar or a .war). 
 
