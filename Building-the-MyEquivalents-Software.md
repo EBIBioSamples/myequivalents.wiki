@@ -10,4 +10,4 @@ By default, myEquivalents is shipped with a relational database as backing stora
 Profiles named test.* are database configurations used for JUnit tests (or other types of tests). Usually these configuration are not included on the main build of a module (e.g., a .jar or a .war). 
 
 Profiles named differently than that may affect a main build. For example, if you issue: 
-`mvn -Ptest.hsql,oracle_test test` all the JUnit tests will be run against a volatile in-memory database, while modules like the command line will be shipped with a [default configuration file](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml) that points at the EBI test database.
+`mvn -Ptest.hsql,oracle_test test` all the JUnit tests will be run against a volatile in-memory database, while modules like the command line will be shipped with a [default configuration file](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml) that points at the EBI test database.
