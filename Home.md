@@ -12,5 +12,6 @@ With respect to the slides mentioned above, at the moment the software has these
 * [Building the Software](wiki/Building-the-MyEquivalents-Software)
 * [Programmatic Access](wiki/Programmatic-Access)
 * [The Command Line Access](wiki/The-Command-Line-Access)
+* [The Web Service](wiki/The-Web-Service)
 * [The Web Service Client](wiki/The-Web-Service-Client)
 
