@@ -42,7 +42,12 @@ You should access the myEquivalents system starting from getting the pre-configu
 ManagerFactory mgrFactory = Resources.getInstance ().getMyEqManagerFactory ();
 ```
 
-Once...
+This will lead you to the bean named myEquivalentsManagerFactory and defined in the [myeq-manager-config.xml file](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-db/src/test/resources/myeq-manager-config.xml). Once you have a factory, you can get the manager you need, for instance:
+```java
+ServiceManager serviceMgr = mgrFactory.newServiceManager();
+// Of course you can do it quicker: 
+// ServiceManager serviceMgr = Resources.getInstance ().getMyEqManagerFactory ().newServiceManager();
+```
 
 **Defining a new service**
 ```java
@@ -62,7 +67,8 @@ service1.setRepository ( repo1 );
 
 service2 = new Service (...);
 
-serviceMgr = new ServiceManager ();
+ManagerFactory mgrFactory = Resources.getInstance ().getMyEqManagerFactory ();
+ServiceManager serviceMgr = mgrFactory.newServiceManager();
 serviceMgr.storeServices ( service1, service2 );
 ```
 
@@ -106,7 +112,7 @@ ServiceManager also contains methods to delete services ( deleteServices() ) and
 
 **Storing mappings**
 ```java
-EntityMappingManager emMgr = new BaseEntityMappingManager ();
+EntityMappingManager emMgr = Resources.getInstance ().getMyEqManagerFactory ().newEntityMappingManager();
 
 // bundle b1 ( (s1, b1.1) (s2, b1.2) (s1, b1.3)
 // bundle b2 ( (s2, b2.1) (s3, b2.2) )
