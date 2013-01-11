@@ -67,8 +67,6 @@ service1.setRepository ( repo1 );
 
 service2 = new Service (...);
 
-ManagerFactory mgrFactory = Resources.getInstance ().getMyEqManagerFactory ();
-ServiceManager serviceMgr = mgrFactory.newServiceManager();
 serviceMgr.storeServices ( service1, service2 );
 ```
 
@@ -138,5 +136,3 @@ for ( Bundle bset: result.getBundles () )
   for ( Entity entity: bset.getEntities () )
     // entity.getService() and entity.getAccession()
 ```
-
-Note that there is an EntityMappingManager interface and the implementation to be used for programmatic access (BaseEntityMappingManager). While this is not the case for ServiceManager, where there is not an interface separated by its implementation,we plan to adopt the same approach in future versions and also to introduce the factory pattern. 
