@@ -1,4 +1,6 @@
-the myequivalents-core can be used to access the myequivalents service in a programmatic way. As mentioned above, this type of access implies that you can access a myequivalents relational database, which you'll need to configure in your own Java projects.
+As mentioned above, the myequivalents-core contains the definition of general interfaces to access the myEquivalents functionality. The core module contains only such abstract interfaces and a configuration mechanism (base on Spring) to create and obtain specific instances of such interfaces. You must select a specific implementation, such as the one available from the myequivalents-db module, in order to make things working.
+
+The entry point to myEquivalents is the [manager factory](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers/interfaces/ManagerFactory.java). This uses the factory pattern to get managers to pieces or functionality. While you can explicitly instantiate a specific implementation of the manager factory (e.g., [DbManagerFactory](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-db/src/main/java/uk/ac/ebi/fg/myequivalents/managers/impl/db/DbManagerFactory.java)), we recommend to use the use the [Resource](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/resources/Resources.java) class, which is based on [Spring Framework](http://static.springsource.org/spring/docs/3.2.x/spring-framework-reference/html/beans.html) and allow you to define the specific manager factory that you need in a Spring metadata configuration file. This is a powerful and flexible mechanism, as it is shown below.
 
 ##Linking via Maven
 If you use Maven, as we recommend, the details are as follow.
@@ -11,23 +13,26 @@ If you use Maven, as we recommend, the details are as follow.
 </repository>
 ```
 
-* Declare the core dependency: 
+* Declare the core dependency, or, more realistically, a dependency on a specific implementation: 
 
 ```xml
 <dependency>
   <groupId>uk.ac.ebi.fg</groupId>
-  <artifactId>myequivalents-core</artifactId>
+  <artifactId>myequivalents-db</artifactId>
   <version>0.0.1-SNAPSHOT</version><!-- or the last version! -->
 </dependency>
 ```
 
-* Put a proper hibernate.properties in your project. This is usually located into src/main/resources or src/test/resources. An example copy of such file can be taken from the binary build for the myequivalents-cmdline module (the .zip that is created in target after 'mvn package'). Parameterised versions of such file are in the core module itself.
+* To use the Spring-based configuration mechanism, make a file like [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/factory/myequivalents-db/src/test/resources/myeq-manager-config.xml) available to the Java classpath. This is file is usually located into src/main/resources or src/test/resources. An example copy of such file can be taken from the binary build for the myequivalents-cmdline module (the .zip that is created in target after 'mvn package'). Parameterised versions of such file are in the db module.
+
+This is a Spring metadata file that defines the bean named myEquivalentsManagerFactory, an instance of the ManagerFactory interface. The default version of such file instantiates the DbManagerFactory class, the implementation based on a relational database. You can define Hibernate and connection parameters for such factory class straight in such metadata file. 
 
 ##Linking as a .jar
 We do not officially support builds outside Maven, but in case that is your case, the following should work.
-* Download the .jar from [here](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-core/0.0/myequivalents-core-0.0.jar) (change the version to a proper value), or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be in myequivalents-core/target/).
-  * Note that this jar contains only the MyEquivalents core functionality and not 3rd party dependencies, which you can list from the POM at the same URL. If you want a .jar containing all that is needed, build the command-line module and get myequivalents_deps.jar from the target/ directory.
-* Define a proper hibernate.properties file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
+* Download the core .jar, from [here](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-core).
+* Download the .jar corresponding to the back-end that you need, for example the [relational back-end](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-db) (change the version to a proper value), or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be somewhere like myequivalents-db/target/).
+  * Note that these jar files contain only the myEquivalents core functionality and not 3rd party dependencies, which you can list from the POM at the same URL. If you want a .jar containing all that is needed, build the command-line module and get myequivalents_deps.jar from the target/ directory.
+* Define a proper myeq-manager-config.xml metadata file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
 
 ##Using the Managers
 The programmatic entry point for the myequivalents system is the [uk.ac.ebi.fg.myequivalents.managers](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers) package and the managers defined in this package. Here, we report code snippets taken from the JUnit tests. 
