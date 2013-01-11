@@ -12,4 +12,4 @@ With respect to the slides mentioned above, at the moment the software has these
 
 ## Where to go from here
 * [[Architecture]]
-* [Building the Software](BuildingSoftware)
+* [Building the Software](Building-the-MyEquivalents-Software)
