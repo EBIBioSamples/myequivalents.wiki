@@ -5,6 +5,7 @@ The entry point to myEquivalents is the [manager factory](http://github.com/EBIB
 ##Linking via Maven
 If you use Maven, as we recommend, the details are as follow.
 * Use the EBI repository in your Maven's POM:
+
 ```xml
 <repository>
   <id>ebi-repo</id>
