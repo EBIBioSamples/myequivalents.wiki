@@ -43,4 +43,4 @@ If the input entity is not mapped anywhere in the target service HTTP/404 (Not F
 http://localhost:8080/ws/mapping/go-to-target?entity=foo-service:foo-acc&service=foo-target&xsl=http://www.ourserver.com/xsl/myeq/go-to-target.xsl
 ```
 
-would point to an XSL file  in 'ourserver.com', typically such stylesheet will take the XML returned by the /go-to-target request for the case of multiple results and it will present such results in a page that has the same layout and formatting used for all the pages at outserver.com.
+would point to an XSL file  in 'ourserver.com', typically such stylesheet will take the XML returned by the /go-to-target request for the case of multiple results and it will present such results in a page that has the same layout and formatting used for all the pages at ourserver.com. As you might already have guessed, the [default XSL](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-web/src/main/webapp/go-to-target/multiple-results.xsl) is a good place to start to build such a custom XSL.
