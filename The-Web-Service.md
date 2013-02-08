@@ -32,4 +32,7 @@ Although we officially support Jetty and Tomcat only, the generated web applicat
 * Copy context.xml into a location and name approriate for your application server. For instance, into <server_home>/conf/myequivalents.xml. The server should be able to associate this context file to the binary file myequivalents.war.
 * Modify the copy of context.xml that you placed into the server, in order to set the above mentioned configuration directory via the 'myequivalents.config-location' parameter.
 * If you want test data, set the Java option uk.ac.ebi.fg.myequivalents.test_flag=true (in whatever way your server's documentation tell to do so).
-* Restart the server (or deploy myequivalents.war). 
+* Restart the server (or deploy myequivalents.war).
+
+##HTTP-Forward Requests
+'/go-to-target' is a request type that is only available from the web service (the other interfaces, such as the programmatic access or the web service client, have a similar method). This gets the identifier of an entity plus the name of a target service and, in most cases, it redirects the client (HTTP/301, Moved Permanently) to the URI that corresponds to the counter-part of the input entity on the target service. In other words, you can put a link like [this](http://localhost:8080/ws/mapping/go-to-target?entity=test.testweb.service8:acc10&service=test.testweb.service7) directly into a web page in your service (service8 in this example), to get the user redirected to the correspondent entity on another service of interest (service7 in the example).  
