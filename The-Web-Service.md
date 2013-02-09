@@ -47,6 +47,6 @@ would point to an althernativ XSL file located at localhost (i.e., the same doma
 
 ###WARNING: the xsl parameter has a same-domain restriction
 When using the xsl parameter above, you cannot point at a document that is located under a domain different than the one where the myEquivalents web service is. More precisely, if you do that, due to security issues, almost certainly the user browsers will refuse to use such an XSL to render the final landing page. The xsl parameter is a feature designed for those who have access to the same server side that the organisation running myEquivalents has access to. If instead you are using an instance of myEquivalents web service that is outside your domain, you still have other options:
-  * ask the administrators of the myEquivalents web server you are using to upload your own xsl file. We plan to support this option in future, within a more general mechanism for user management and accesso control.
-  * write your own forwarding page, using the web service client. We plan to develop examples about that (in JSP or Javascript/AJAX)
-  * Ask your user to relax their browser's security restrictions. No, that is not really an option. We mention it just to make it clear that is totally unrealistic and irresponsible toward your users. 
+  * Ask the administrators of the myEquivalents web server you are using to upload your own xsl file. We plan to support this option in future, within a more general mechanism for user management and accesso control.
+  * Write your own forwarding page, using the web service client. We plan to develop examples about that (in JSP or Javascript/AJAX)
+  * Ask your user to relax their browser's security restrictions. No, that is not really an option. We mention it just to make it clear that is totally unrealistic and irresponsible toward your users.
