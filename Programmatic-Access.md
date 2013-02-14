@@ -134,5 +134,5 @@ EntityMappingSearchResult result = emMgr.getMappings (
 
 for ( Bundle bset: result.getBundles () )
   for ( Entity entity: bset.getEntities () )
-    // entity.getService() and entity.getAccession()
+    // Do something with entity.getService(), entity.getAccession(), entity.getUri()
 ```
