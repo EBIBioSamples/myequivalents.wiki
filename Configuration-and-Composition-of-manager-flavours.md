@@ -7,3 +7,4 @@ Implementation flavours can be flexibly chained and combined, to suit a variety 
 ![managers composition in myEquivalents](file:///Users/brandizi/Documents/Work/ebi/myequivalents/git/myequivalents.wiki/component_composition.png)
 ![Test Image](http://upload.wikimedia.org/wikipedia/commons/8/81/Waves_lajolla.jpg)
 <img src = "file:///Users/brandizi/Documents/Work/ebi/myequivalents/git/myequivalents.wiki/component_composition.png"></img>
+<img src = "http://communityforums.rogers.com/t5/image/serverpage/image-id/196i60EEDDC494EA76B3/image-size/original/is-moderation-mode/false?v=mpbl-1&px=-1" />
