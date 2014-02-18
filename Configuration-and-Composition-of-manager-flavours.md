@@ -4,6 +4,6 @@ As explained elsewhere, managers [TODO: link] are the way to access myEquivalent
 
 Implementation flavours can be flexibly chained and combined, to suit a variety of functional and access needs. As an example, consider the following figure. 
 
-![managers composition in myEquivalents](component_composition.png)
+![managers composition in myEquivalents](img/component_composition.png)
 [[Pres|myequivalents_pres_20130214.pdf]]
    
