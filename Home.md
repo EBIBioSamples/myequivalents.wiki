@@ -8,7 +8,8 @@ With respect to the slides mentioned above, at the moment the software has these
 * MIRIAM support is not available yet.
 
 ## Where to go from here
-* [[Architecture]]
+* [Architecture](wiki/Architecture)
+* [myEquivalents Configuration](wiki/myEquivalents-Configuration)
 * [Building the Software](wiki/Building-the-MyEquivalents-Software)
 * [Programmatic Access](wiki/Programmatic-Access)
 * [The Command Line Access](wiki/The-Command-Line-Access)
