@@ -9,4 +9,13 @@ Implementation flavours can be flexibly chained and combined, to suit a variety 
 Here, there is a command line interface accesses a relational back-end directly (which is how the command line is configured by default), while another user is using another command line instance, which in turn uses the web service client (and the web service server) to gain access to the relational back-end. The same web service server is used by an app, by means of the web service client.
 
 ##Configuration based on Spring bean configuration file
+The above composition is achieved by means of the [Spring framework](http://docs.spring.io/spring/docs/4.0.2.RELEASE/spring-framework-reference/html/beans.html). If you are not familiar with this, all you need to know is that you can configure the myEquivalents components in an XML file, the [Spring bean configuration file](TODO:link), where you can specify which kind of concrete managers your interface will be coupled with and, possibly, a manager composition like the example above.
 
+Please note that the example about RDF in the figure is about our future plans and you cannot really do that at present (there isn't any RDF version yet).
+
+For instance,
+* [this](TODO) is the default configuration, used in both the command line, programmatic database-based API and the web service.
+* In [this other example](TODO:make), you can see that the command line interface accesses myEquivalents through the web service client. Because the latter forwards requests to an HTTP web service, in this case you need to run such service separately, with [its own spring bean configuration file](TODO: link to the DB file), which, in this example too, is backed by a relational database. So, in the case of the web service, part of the manager chaining is implicitly realised by the HTTP layer and is based on different configuration files, on the client and the server side respectively. Obviously, in this scenario you might be the client only and rely on a server side already set up by some other organisation.
+
+One important concept we want to stress is that components and endpoints in the above work flows are independent and transparently used. For example, you could switch from the command line accessing a database straight to the one that reaches it through the web service layer and you or your application using line commands would see no difference, i.e., wouldn't need to be changed. At least that is the idea, sometimes there are a few very minor inevitable exceptions to that, which are described elsewhere in myEquivalents documentation.
+ 
