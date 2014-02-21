@@ -3,7 +3,7 @@ As [explained elsewhere](wiki/Architecture), the myEquivalents software is based
 * Clone the [myequivalents github repository] (http://github.com/EBIBioSamples/myequivalents)
 * cd to the root level and issue 'mvn install'. Add the -P<profile-name> option to set up a suitable back-end profile (see below).
 
-After this, the command line package should be available as a .zip file into myequivalents/target, the programmatic interface and the web service client should be available as a .jar in myequivalents-wscli/target, the web service will be available as a .war file in myequivalents-web/target.
+After this, the command line package should be available as a .zip file into myequivalents/target, the programmatic interface, the relational database back end and the web service client should be available as a .jar files in myequivalents-core/target, myequivalents-core/target and myequivalents-wscli/target respectively, the web service will be available as a .war file in myequivalents-web/target. You need to include one or more such files in your Java classpath, depending on how you want to [configure](wiki/myEquivalents-Configuration) your myEquivalents installation.
 
 ##Database Profiles
 By default, myEquivalents is shipped with a relational database as backing storage system. Such database can be configured by either changing files in the installed packages, or by pre-configuring such files during the package build. The latter is based on Maven profiles. There are two types of profiles defined (and definable) in the root POM that affect the building process.
