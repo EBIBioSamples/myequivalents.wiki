@@ -1,4 +1,5 @@
-As said above, the software is based on Java and Maven. You can build it from scratch the following way.
+As [explained elsewhere](wiki/Architecture), the myEquivalents software is based on Java and Maven. You can build it from scratch as described in this page. Note that we assume familiarity with Unix command line interface. Maven and Java knowledge are useful too.
+
 * Clone the [myequivalents github repository] (http://github.com/EBIBioSamples/myequivalents)
 * cd to the root level and issue 'mvn install'. Add the -P<profile-name> option to set up a suitable database (see below).
 
