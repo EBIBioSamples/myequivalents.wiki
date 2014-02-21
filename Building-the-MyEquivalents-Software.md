@@ -13,4 +13,8 @@ Profiles named test.* are database configurations used for JUnit tests (or other
 Profiles named differently than that may affect a main build. For example, if you issue: 
 `mvn -Ptest.hsql,oracle_test test` all the JUnit tests will be run against a volatile in-memory database, while modules like the command line will be shipped with a [default configuration file](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml) that points at the EBI test database.
 
-As you can see in such XML, profiles affect Spring Bean configuration files, since myEquivalents [configuration](wiki/myEquivalents-Configuration) are based on such a file. 
+As you can see in such XML, profiles affect Spring Bean configuration files, since myEquivalents [configuration](wiki/myEquivalents-Configuration) are based on such a file.
+
+##Setting up the database back end
+TODO: a command for the command line interface to create an admin user.
+
