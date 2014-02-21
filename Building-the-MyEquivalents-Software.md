@@ -8,7 +8,9 @@ After this, the command line package should be available as a .zip file into mye
 ##Database Profiles
 By default, myEquivalents is shipped with a relational database as backing storage system. Such database can be configured by either changing files in the installed packages, or by pre-configuring such files during the package build. The latter is based on Maven profiles. There are two types of profiles defined (and definable) in the root POM that affect the building process.
 
-Profiles named test.* are database configurations used for JUnit tests (or other types of tests). Usually these configuration are not included on the main build of a module (e.g., a .jar or a .war). 
+Profiles named test.* are database configurations used for JUnit tests (or other types of tests). Usually these configurations are not included on the main build of a module, which generates the binary distribution file (e.g., a .jar or a .war). 
 
 Profiles named differently than that may affect a main build. For example, if you issue: 
 `mvn -Ptest.hsql,oracle_test test` all the JUnit tests will be run against a volatile in-memory database, while modules like the command line will be shipped with a [default configuration file](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml) that points at the EBI test database.
+
+As you can see in such XML, profiles affect Spring Bean configuration files, since myEquivalents [configuration](wiki/myEquivalents-Configuration) are based on such a file. 
