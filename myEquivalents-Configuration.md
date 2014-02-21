@@ -20,4 +20,6 @@ For instance,
 One important concept we want to stress is that components and endpoints in the above work flows are independent and transparently used. For example, you could switch from the command line accessing a database straight to the one that reaches it through the web service layer and you or your application using line commands would see no difference, i.e., wouldn't need to be changed. At least that is the idea, sometimes there are a few very minor inevitable exceptions to that, which are described elsewhere in myEquivalents documentation.
 
 myEquivalents's distribution files can be build with predefined configurations. This is done with Maven and Maven profiles, as explained in the [myEquivalents building page](wiki/Building-the-MyEquivalents-Software).
- 
+
+### Configurations and distribution files
+Whatever the component composition you choose to have in your myEquivalents installation, you must have the necessary [distribution packages](wiki/Building-the-MyEquivalents-Software) in order for your configuration to work. For example, if you want to use the programmatic interface, directly connected to the database back end, you'll need myequivalents-db_XXX.jar (which includes myequivalents-core_XXX.jar, also needed). If, instead, you're going to use the command line interface via the web service client, you'll need myequivalents-shell-XXX.zip and myequivalents-wscli_XXX.jar (and you don't need the web service's .war file on the client side, since this is on the server only).  
