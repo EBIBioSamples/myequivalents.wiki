@@ -35,7 +35,7 @@ While do not officially support builds outside Maven, if that is your case, the 
   * Note that these jar files contain only the myEquivalents core functionality and not 3rd party dependencies, which you can list from the POM at the same URL. If you want a .jar containing all that is needed, build the command-line module and get myequivalents_deps.jar from the target/ directory.
 * Define a proper myeq-manager-config.xml metadata file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
 
-##Using the Managers
+##Obtaining Managers
 The following examples are mostly taken from our JUnit tests.
 You should access the myEquivalents system starting from getting the pre-configured manager factory: 
 ```java
@@ -48,6 +48,13 @@ ServiceManager serviceMgr = mgrFactory.newServiceManager();
 // Of course you can do it quicker: 
 // ServiceManager serviceMgr = Resources.getInstance ().getMyEqManagerFactory ().newServiceManager();
 ```
+
+
+##Obtaining Managers, with authentication
+TODO
+
+###Two types of authentication
+TODO
 
 **Defining a new service**
 ```java
