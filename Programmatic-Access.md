@@ -76,7 +76,7 @@ when you login in full mode, you have additional access to your account, for exa
 TODO
 
 
-## Service-related interfaces
+##Service-related interfaces
 **Defining a new service**
 ```java
 service1 = new Service ( "test.testservmgr.service1", "testservmgr.someType1", "A Test Service 1", "The Description of a Test Service 1" );
