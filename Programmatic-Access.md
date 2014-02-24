@@ -136,6 +136,8 @@ ServiceManager can also be used to lookup service-collections ( getServiceCollec
 
 ServiceManager also contains methods to delete services ( deleteServices() ) and related objects.
 
+
+##Mapping-related interfaces
 **Storing mappings**
 ```java
 EntityMappingManager emMgr = Resources.getInstance ().getMyEqManagerFactory ().newEntityMappingManager();
@@ -153,8 +155,7 @@ emMgr.storeMappings (
 );
 ```
 
-##Mapping-related interfaces
-**Fetching mappings***
+**Fetching mappings**
 ```java
 // Fetches all the bundles each of the parameter entities belongs to
 EntityMappingSearchResult result = emMgr.getMappings ( 
