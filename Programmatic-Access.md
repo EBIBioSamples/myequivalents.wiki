@@ -28,12 +28,14 @@ If your application is built through Maven, as we recommend, the details are as 
 
 This is a Spring metadata file that defines the bean named myEquivalentsManagerFactory, an instance of the ManagerFactory interface. The default version of such file instantiates the DbManagerFactory class, the implementation based on a relational database. You can define Hibernate and connection parameters for such factory class straight in such metadata file. 
 
+
 ##Linking as a .jar
 While do not officially support builds outside Maven, if that is your case, the following should work.
 * Download the core .jar, from [here](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-core).
 * Download the .jar corresponding to the back-end that you need, for example the [relational back-end](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-db), or build it from the myequivalents sources, going to root and issuing 'mvn package' (the final jar will be somewhere like myequivalents-db/target/, see [building instructions](wiki/Building-the-MyEquivalents-Software) for details).
   * Note that these jar files contain only the myEquivalents core functionality and not 3rd party dependencies, which you can list from the POM at the same URL. If you want a .jar containing all that is needed, build the command-line module and get myequivalents_deps.jar from the target/ directory.
 * Define a proper myeq-manager-config.xml metadata file for your project, as explained above, and put it in the classpath (or link it to your project the way recommended by your IDE). 
+
 
 ##Obtaining Managers
 The following examples are mostly taken from our JUnit tests.
@@ -51,11 +53,30 @@ ServiceManager serviceMgr = mgrFactory.newServiceManager();
 
 
 ##Obtaining Managers, with authentication
+The code examples above grant read-only access to myEquivalents public data. This is because they don't specify any user to log in into the myEquivalents system who has proper rights for accessing reserved data or make changes. In fact, when no such user is given to the above code to acquire managers, myEquivalents implicitly link your invoking code to a special, anonymous user, who has minimal rights.
+
+In order to log in with another user, you have to use the following code.
+```java
+ServiceManager serviceMgr = mgrFactory.newServiceManager ( "test.user@somewhere.net", "test.secret" );
+```
+
+
+###Types of authentication
+The call in this example makes a 'API-related authentication', i.e., an kind of myEquivalents login that can be used to access myEquivalents mappings and related operations. A 'password secret' is associated to a myEquivalents user that can be used for this type of authentication.
+
+There is another type of myEquivalents login, available for the [AccessControlManager](TODO: link), the full user authentication:
+
+```java
+AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@somewhere.net", "test.secret" );
+```
+
+when you login in full mode, you have additional access to your account, for example to change your name or your passwords. The idea of having two login types is that the full authentication is more critical and should not be used for most common operations, which are typically present in your client code. In future, we plan to develop a web interface to access user-administration and similar actions. In such a scenario, the full authentication will typically used by human beings via such interface, while the regular authentication will be reserved to user's applications.
+
+###User roles and access levels
 TODO
 
-###Two types of authentication
-TODO
 
+## Service-related interfaces
 **Defining a new service**
 ```java
 service1 = new Service ( "test.testservmgr.service1", "testservmgr.someType1", "A Test Service 1", "The Description of a Test Service 1" );
@@ -132,6 +153,7 @@ emMgr.storeMappings (
 );
 ```
 
+##Mapping-related interfaces
 **Fetching mappings***
 ```java
 // Fetches all the bundles each of the parameter entities belongs to
@@ -143,3 +165,6 @@ for ( Bundle bset: result.getBundles () )
   for ( Entity entity: bset.getEntities () )
     // entity.getService() and entity.getAccession()
 ```
+
+##User and permission administration
+TODO
