@@ -175,7 +175,7 @@ when you login in full mode, you have additional access to your account, for exa
 * Entities (mapped entities, services, repositories and service collections) can be either private or public. Whether an entity is public or not is determined by a combination of an explicit ['public' flag](TODO) and a [release date](TODO) attribute, with the former having priority.
 * [User accounts](TODO) are associated to a [role](TODO) of viewer, editor or administrator. **Viewers** can only read public entities. **Editors** can read both private and public entities and additionally make changes related to mapping. **Administrators** can do everything, including adding new users and changing any user's information or role.   All users, including non administrators, but excluding the special anonymous user, can change information about their own account, such as their name and passwords, but only administrators can create new users change another user or change any user's role.
 
-###Accessing users and permissions though the access control manager
+###Accessing users and permissions through the access control manager
 permissions and users are available through the [AccessControlManager](TODO). The following are examples of usage, mostly taken from [JUnit Tests](TODO):
 
 **Accessing user data**
@@ -197,3 +197,22 @@ accMgr.store ( user );
 user.setRole ( Role.ADMIN );
 accMgr.store ( user );
 ```
+
+**Changing entities visibility**
+```java
+// Entities are saved with the visibility you set up via their accessors
+Service service = new Service ( "test.perms.service1", "someType", "A Test Service", "The Description of a Test Service" );
+// DateMidnight is http://www.joda.org/joda-time/, which use is recommended
+service.setReleaseDate ( new DateMidnight ( 2013, 4, 25 ).toDate () ) 
+ServiceManager servMgr = mgrFactory.newServiceManager ( "test.editor", "test.secret" );
+servMgr.storeServices ( service );
+// Now the service is private until April/25/2013, since not publicFlag is specified
+
+// This methods in the access control manager should be easier for existing entities
+accMgr.setServicesVisibility ( "true", new DateMidnight ( 2020, 1, 1 ).toDate () , true, service.getName () );
+// Now the service is explicitly public (first parameter), independently on the release date (second parameter has put it in the future).
+// This is cascaded to child entities (third parameter), any entity participating in a mapping that has no visibility specified (no public-flag, no release date) inherits visibility from the service it belongs to.
+// Inheritance applies to the Repository->Services->Mapped entities chain.
+// The Service Collection->Services applies too, but **only when AccessControlManager.setServiceCollectionsVisibility() is used**, i.e. inheritance is not inferred during reads, for the sake of simplicity 
+```
+
