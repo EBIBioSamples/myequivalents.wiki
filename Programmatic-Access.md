@@ -72,6 +72,7 @@ service1.setRepository ( repo1 );
 
 service2 = new Service (...);
 
+// This requires that you get a service manager via regular authentication, see below
 serviceMgr.storeServices ( service1, service2 );
 ```
 
@@ -98,6 +99,7 @@ String xml =
 "  </services>\n" +
 "</service-items>";
 
+// This requires proper authentication see below
 serviceMgr.storeServicesFromXML ( new StringReader ( xml ) );
 ```
 
@@ -135,6 +137,7 @@ emMgr.storeMappings (
 **Fetching mappings**
 ```java
 // Fetches all the bundles each of the parameter entities belongs to
+// If you aren't authenticated, or you don't have the editor role, you will get public mappings only (see below) 
 EntityMappingSearchResult result = emMgr.getMappings ( 
   false, service1.getName () + ":b1.3", service3.getName () + ":b2.2" 
 );
@@ -177,7 +180,9 @@ when you login in full mode, you have additional access to your account, for exa
 
 As you can see, this access model is very basic. The idea is that a myEquivalents installation is managed by a small group of collaborating people, they might need to distinguish between published/non published data, but likely they won't need to split users and data in isolated groups. An organisation having such separated groups should deploy different myEquivalents instances (e.g., different relational databases, and possibly multiple web applications for the web service, each configured with its own URL and Spring bean file).
 
-**WARNING**: if your configuration is accessing a relational back end, users will be able to read the database password from the Spring configuration file and bypass myEquivalents permission control altogether, either by using SQL, or by accessing myEquivalents objects by means of low-level interfaces like DAOs. There isn't anything we can do in such a case, you should set up the web service if you want to enforce the myEquivalents access model. When you use the relational database, but you access it via myEquivalents managers, as we recommend to do, such model is still enforced, since this makes things simpler and cleaner.   
+**WARNING**: if your configuration is accessing a relational back end, users will be able to read the database password from the Spring configuration file and bypass myEquivalents permission control altogether, either by using SQL, or by accessing myEquivalents objects by means of low-level interfaces like DAOs. There isn't anything we can do in such a case, you should set up the web service if you want to enforce the myEquivalents access model. When you use the relational database, but you access it via myEquivalents managers, as we recommend to do, such model is still enforced, since this makes things simpler and cleaner.
+
+Related to this, [HTTP/SSL connections are recommended](TODO: wiki/WS), so that you can ensure an acceptable degree of protection.
 
  
 ###Accessing users and permissions through the access control manager
