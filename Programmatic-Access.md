@@ -51,30 +51,7 @@ ServiceManager serviceMgr = mgrFactory.newServiceManager();
 // ServiceManager serviceMgr = Resources.getInstance ().getMyEqManagerFactory ().newServiceManager();
 ```
 
-
-##Obtaining Managers, with authentication
-The code examples above grant read-only access to myEquivalents public data. This is because they don't specify any user to log in into the myEquivalents system who has proper rights for accessing reserved data or make changes. In fact, when no such user is given to the above code to acquire managers, myEquivalents implicitly link your invoking code to a special, anonymous user, who has minimal rights.
-
-In order to log in with another user, you have to use the following code.
-```java
-ServiceManager serviceMgr = mgrFactory.newServiceManager ( "test.user@somewhere.net", "test.secret" );
-```
-
-
-###Types of authentication
-The call in this example makes a 'API-related authentication', i.e., an kind of myEquivalents login that can be used to access myEquivalents mappings and related operations. A 'password secret' is associated to a myEquivalents user that can be used for this type of authentication.
-
-There is another type of myEquivalents login, available for the [AccessControlManager](TODO: link), the full user authentication:
-
-```java
-AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@somewhere.net", "test.secret" );
-```
-
-when you login in full mode, you have additional access to your account, for example to change your name or your passwords. The idea of having two login types is that the full authentication is more critical and should not be used for most common operations, which are typically present in your client code. In future, we plan to develop a web interface to access user-administration and similar actions. In such a scenario, the full authentication will typically used by human beings via such interface, while the regular authentication will be reserved to user's applications.
-
-###User roles and access levels
-TODO
-
+In the following sections we show how to manage the mapping entities available in the myEquivalents model. Please refer to [this prsentation](TODO) for an overview of such model. 
 
 ##Service-related interfaces
 **Defining a new service**
@@ -167,5 +144,56 @@ for ( Bundle bset: result.getBundles () )
     // entity.getService() and entity.getAccession()
 ```
 
+
 ##User and permission administration
-TODO
+
+When nothing else is specified, the managers that you obtain from the manager factory grant read-only access to myEquivalents public data. In order to be able to access reserved data and perform changes, you need to own a myEquivalents user account having proper permissions.
+
+##Obtaining Managers, with authentication
+This is an example:
+
+In order to log in with another user, you have to use the following code.
+```java
+ServiceManager serviceMgr = mgrFactory.newServiceManager ( "test.user@somewhere.net", "test.secret" );
+```
+
+When you acquire a manager without specifying any user details, myEquivalents implicitly link your manager instance to a special, anonymous user, who has minimal rights.
+
+###Types of authentication
+The call in this example makes a 'API-related authentication', i.e., an kind of myEquivalents login that can be used to access myEquivalents mappings and related operations. A 'password secret' is associated to a myEquivalents user that can be used for this type of authentication.
+
+There is another type of myEquivalents login, available for the [AccessControlManager](TODO: link), the full user authentication:
+
+```java
+AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@somewhere.net", "test.secret" );
+```
+
+when you login in full mode, you have additional access to your account, for example to change your name or your passwords. The idea of having two login types is that the full authentication is more critical and should not be used for most common operations, which are typically present in your client code. In future, we plan to develop a web interface to access user-administration and similar actions. In such a scenario, the full authentication will typically used by human beings via such interface, while the regular authentication will be reserved to user's applications.
+
+###User roles and access levels
+* The access model in myEquivalents is very simple:
+* Entities (mapped entities, services, repositories and service collections) can be either private or public. Whether an entity is public or not is determined by a combination of an explicit ['public' flag](TODO) and a [release date](TODO) attribute, with the former having priority.
+* [User accounts](TODO) are associated to a [role](TODO) of viewer, editor or administrator. **Viewers** can only read public entities. **Editors** can read both private and public entities and additionally make changes related to mapping. **Administrators** can do everything, including adding new users and changing any user's information or role.   All users, including non administrators, but excluding the special anonymous user, can change information about their own account, such as their name and passwords, but only administrators can create new users change another user or change any user's role.
+
+###Accessing users and permissions though the access control manager
+permissions and users are available through the [AccessControlManager](TODO). The following are examples of usage, mostly taken from [JUnit Tests](TODO):
+
+**Accessing user data**
+```java
+// As usually, ask to the factory and with proper credentials
+AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "admin@foo.net", "test.password" );
+// You can create new users if you're an admin and fully authenticated
+User user = new User ( "test.user@foo.net", "Test", "User", "user.pass", "test notes", Role.VIEWER, "user.secret" );
+accMgr.storeUser ( user );
+
+// You can get your account details and make changes:
+AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@foo.net", "test.password" );
+User user = accMgr.getUser ( "test.user@foo.net" );
+user.setNotes ( "Modified User Notes" );
+accMgr.store ( user );
+
+// But this will generate an exception, unless you're a fully authenticated admin.
+// Similarly you cannot access other users if you aren't an admin
+user.setRole ( Role.ADMIN );
+accMgr.store ( user );
+```
