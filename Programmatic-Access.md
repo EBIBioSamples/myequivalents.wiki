@@ -198,6 +198,7 @@ user.setRole ( Role.ADMIN );
 accMgr.store ( user );
 ```
 
+
 **Changing entities visibility**
 ```java
 // Entities are saved with the visibility you set up via their accessors
