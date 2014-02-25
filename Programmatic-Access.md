@@ -206,13 +206,15 @@ Service service = new Service ( "test.perms.service1", "someType", "A Test Servi
 service.setReleaseDate ( new DateMidnight ( 2013, 4, 25 ).toDate () ) 
 ServiceManager servMgr = mgrFactory.newServiceManager ( "test.editor", "test.secret" );
 servMgr.storeServices ( service );
-// Now the service is private until April/25/2013, since not publicFlag is specified
+```
+Now the service is private until April/25/2013, since no publicFlag is specified.
 
+Another example:
+```java
 // This methods in the access control manager should be easier for existing entities
 accMgr.setServicesVisibility ( "true", new DateMidnight ( 2020, 1, 1 ).toDate () , true, service.getName () );
 // Now the service is explicitly public (first parameter), independently on the release date (second parameter has put it in the future).
-// This is cascaded to child entities (third parameter), any entity participating in a mapping that has no visibility specified (no public-flag, no release date) inherits visibility from the service it belongs to.
-// Inheritance applies to the Repository->Services->Mapped entities chain.
-// The Service Collection->Services applies too, but **only when AccessControlManager.setServiceCollectionsVisibility() is used**, i.e. inheritance is not inferred during reads, for the sake of simplicity 
 ```
 
+The service's manager visibility is cascaded to child entities (third parameter set to true), any entity participating in a mapping that has no visibility specified (no public-flag, no release date) inherits visibility from the service it belongs to. Inheritance applies to the Repository->Services->Mapped entities chain. The Service Collection->Services chain applies too, but **only when AccessControlManager.setServiceCollectionsVisibility() is used**, i.e. inheritance is not inferred during reads. That is for the sake of simplicity and to avoid confusion between the two chains.
+ 
