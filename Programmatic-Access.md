@@ -105,6 +105,8 @@ serviceMgr.storeServicesFromXML ( new StringReader ( xml ) );
 
 **Fetching services by name**
 ```java
+// If you aren't authenticated, or you only have the viewer role, here you get back public services only, see
+// below for details.
 ServiceSearchResult result = serviceMgr.getServices ( 
   "test.testservmgr.service6", "test.testservmgr.service7", "test.testservmgr.service8" );
 for ( Service service: result.getServices () )
