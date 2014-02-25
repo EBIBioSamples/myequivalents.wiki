@@ -124,7 +124,7 @@ EntityMappingManager emMgr = Resources.getInstance ().getMyEqManagerFactory ().n
 // bundle b1 ( (s1, b1.1) (s2, b1.2) (s1, b1.3)
 // bundle b2 ( (s2, b2.1) (s3, b2.2) )
 
-// Stores a whole equivalence class (a bundle)
+// Stores a whole equivalence class (a bundle). You need to be an authenticated editor or administrator
 emMgr.storeMappingBundle ( 
   service1.getName () + ":b1.1", service2.getName () + ":b1.2", service1.getName () + ":b1.3" );
 
