@@ -10,7 +10,7 @@ As explained in the [programmatic access section](Programmatic-Access), you shou
 ##Syntax
 
 ```text
-$ ./myeq.sh --help
+12:13:41 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh --help
 
 
 
@@ -22,15 +22,15 @@ General Syntax:
 
  myeq.sh <command> [options]
 
-Available Commands: 
+Available Commands:
 
- service store [xml-file]
+ service store [xml file]
    Creates/Updates service definitions and related entities (service-collections, repositories)
    Reads from the standard input if the file is omitted. See the documentation and tests for the XML format to use.
 
  service delete name...
    Deletes services, identified by their symbolic names
-   Will generate an error if any of the service is being referred by some other entity.
+   WARNING This removes ALL the entities referring to the service!
 
  service get name...
    Gets service info, services identified by name
@@ -64,35 +64,55 @@ Available Commands:
  mapping get <service:accession|uri>...
    Fetches entity mappings
 
- --help
-   Prints this help message
+ service set visibility name...
+   Set service visibility.
+
+ repository set visibility name...
+   Set repository visibility.
+
+ service-collection set visibility name...
+   Set service-collection visibility.
+
+ entity set visibility <service:accession|uri>...
+   Set entity visibility.
+
+ user get email
+   Gets user details
+
+ user store [xml file]
+   Creates/Updates a user definition.
+   Reads from the standard input if the file is omitted. See the documentation and tests for the XML format to use.
+
+ user delete email
+   Removes the given user (requires admin powers)
+
+ user set role email <viewer|editor|admin>
+   Changes the user role (requires admin powers)
 
 Options:
-  -f,--format <out-format>    The result output format. ** ONLY 'xml' IS SUPPORTED IN THIS VERSION
-  -h,--help                   Prints this help message
-  -r,--raw                    Returns a raw result, i.e., with just the mappings and no details
-                              about services/service-collections/repositories
+  -d,--release-date <YYYMMDD[-HHMMSS]>    Release date (visibility commands, see documentation)
+  -f,--format <out-format>                The result output format. ** ONLY 'xml' IS SUPPORTED IN
+                                          THIS VERSION **
+  -h,--help                               Prints this help message
+  -p,--public-flag <true|false|null>      Public flag (visibility commands, see documentation)
+  -r,--raw                                Returns a raw result, i.e., with just the mappings and no
+                                          details about services/service-collections/repositories
+  -s,--secret <value>                     API secret (i.e., password), used for common commands (see
+                                          documentation)
+  -u,--user <email>                       User email to be used to login the myEquivalents
+                                          repository
+  -w,--password <value>                   User password, needed for
+                                          administrative/access-control/user-change operations (see
+                                          documentation)
+  -x,--cascade                            Cascades the visibility settings to referring elements
+                                          (e.g., from services to entitities)
 
-16:17:54.316 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+12:13:45.494 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
+12:13:48.196 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 The End. Quitting Java with exit code 1.
 Java Finished. Quitting the Shell Too.
-16:17:56 [brandizi@granado myequivalents_shell_0.0.1-SNAPSHOT]$
-```
-
-**Please note**: the URIs form to specify an entity is not supported yet.
-
-##Usage examples
-**Storing a service**
-```text
-$ ./myeq.sh service store examples/foo_services.xml
-11:05:41.782 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
-
-Services Updated
-
-The End. Quitting Java with exit code 0.
-Java Finished. Quitting the Shell Too.
-$ 
+12:13:49 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
 ```
 
 The file [foo_services.xml](https://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/foo_services.xml) contains the same XML-based definitions used in the examples above.
