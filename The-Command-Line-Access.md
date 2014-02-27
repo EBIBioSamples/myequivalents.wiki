@@ -9,16 +9,15 @@ if, instead, you want to build a fresh binary from the sources, obtain them as e
 ##Installing and configuring from the binary .zip
 Once you explode the command line .zip binary, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml). 
 
-As explained in the [configuration documentation](TODO), you should edit such metadata file to define a proper mean to access the a myEquivalents back end, such as the relational database or the web service. 
+As explained in the [configuration documentation](TODO), you should edit such metadata file to define a proper mean to access the a myEquivalents back end, such as the relational database or the web service. By default, the command line is configured with the relational database backend and the HSQL database.
 
-TODO: - change $CP in the shell script - report that you need that in order to change the classpath for custom databases and access means (check if H2 or HSQL is shipped)
+###Configuration and Java classpath
+The command line binary is shipped with the .jar for the relational backend (myequivalents-db-XXX.jar) and the JDBC driver for the HSQL database. If you want to use other access means for myEquivalents (i.e., the web service), or another relational database (e.g., Oracle), you must either rebuild from the sources, by changing the Maven pom file and setting up proper dependencies (typically you set these in a new Maven profile), or you need to pass a proper Java class path to your command line invocation. That can be done by setting the shell environment variable CLASSPATH, see [here](http://kevinboone.net/classpath.html) and the [myeq.sh script](TODO) for details.
+  
 
-Note that **only the myequivalents-db .jar is included with the command line binary**, which means that, if you want to use other access means, you need to download the .jar you need and set up it in the invoking script myeq.sh. 
+##Command Line Syntax
 
-
-back-end to use the command line with and make it to point at a relational database where myEquivalents store entity mappings and related information. So far, we have tested myEquivalents with Oracle, HSQL, H2. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myEquivalents project and the command line tool.
-
-##Syntax
+Once you have installed and setup the command line package, you can access to the following commands, by using the myeq.sh script. As usually they reflect the [myEquivalents managers](TODO).
 
 ```text
 12:13:41 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh --help
