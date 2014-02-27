@@ -1,11 +1,22 @@
 The functionality in the core module is accessible via a command line too, with pretty much a 1-1 mapping between the methods in the managers and line commands.
 
+##Obtaining the command line binary
+If you don't want to build the command line package from the [sources and the Maven project](TODO), you can just download it from [here](TODO) and skip the next paragraph.
+
 ##Building the command line binary
-if you issue 'mvn package' or 'mvn install' from the root level of the source package, you'll find the command line tool in myequivalents-cmdline/target/myequivalents_shell_*.zip.
+if, instead, you want to build a fresh binary from the sources, obtain them as explained [here](TODO), and follow building instructions. Issuing 'mvn package' or 'mvn install' from the root level of the myEquivalents source package should build the command line .zip, which is put under myequivalents-cmdline/target/myequivalents_shell_*.zip.
 
-Once you explode such zip, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml). 
+##Installing and configuring from the binary .zip
+Once you explode the command line .zip binary, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml). 
 
-As explained in the [programmatic access section](Programmatic-Access), you should edit such metadata file to define a proper back-end to use the command line with and make it to point at a relational database where myEquivalents store entity mappings and related information. So far, we have tested myEquivalents with Oracle, HSQL, H2. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myEquivalents project and the command line tool.
+As explained in the [configuration documentation](TODO), you should edit such metadata file to define a proper mean to access the a myEquivalents back end, such as the relational database or the web service. 
+
+TODO: - change $CP in the shell script - report that you need that in order to change the classpath for custom databases and access means (check if H2 or HSQL is shipped)
+
+Note that **only the myequivalents-db .jar is included with the command line binary**, which means that, if you want to use other access means, you need to download the .jar you need and set up it in the invoking script myeq.sh. 
+
+
+back-end to use the command line with and make it to point at a relational database where myEquivalents store entity mappings and related information. So far, we have tested myEquivalents with Oracle, HSQL, H2. As mentioned earlier, the pre-defined values that are put in this file depends on the Maven profile used to build the myEquivalents project and the command line tool.
 
 ##Syntax
 
