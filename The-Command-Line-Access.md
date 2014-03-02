@@ -125,6 +125,17 @@ Java Finished. Quitting the Shell Too.
 12:13:49 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
 ```
 
+
+
+##Usage examples
+
+**Manipulating services**
+
+------- TODO -----
+
+
+
+
 The file [foo_services.xml](https://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/foo_services.xml) contains the same XML-based definitions used in the examples above.
 
 Stored service can be inspected with 'service get' (the same type of XML is returned).
