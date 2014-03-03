@@ -13,7 +13,24 @@ As explained in the [configuration documentation](TODO), you should edit such me
 
 ###Configuration and Java classpath
 The command line binary is shipped with the .jar for the relational backend (myequivalents-db-XXX.jar) and the JDBC driver for the HSQL database. If you want to use other access means for myEquivalents (i.e., the web service), or another relational database (e.g., Oracle), you must either rebuild from the sources, by changing the Maven pom file and setting up proper dependencies (typically you set these in a new Maven profile), or you need to pass a proper Java class path to your command line invocation. That can be done by setting the shell environment variable CLASSPATH, see [here](http://kevinboone.net/classpath.html) and the [myeq.sh script](TODO) for details.
-  
+
+###Populating an empty database from the first administrator user
+In order to be able to edit information in myEquivalents, such as services and entity mappings, you need to have an editor account in its back end, which, in turn, can only be created by an administrator, as any user account. In order to be able to break this loop, the '--first-user' can be used together with the command 'user store', to create a first administrator user, bypassing any security control that normal apply to the myEquivalents infrastructure: 
+
+```text
+10:48:25 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh user store --first-user <examples/admin_user.xml
+10:48:27.457 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
+10:48:29.748 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+
+User Updated
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+10:48:30 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+```
+
+* You can start from the [admin_user.xml example](TODO) to define the account data that you need. 
+* This command can only be executed when the myEquivalents command line is configured with direct access to the database back end. As said elsewhere, this is no violation of myEquivalents security, since, if you already have the parameters to write in a relational database, you are already able to violate such security at a lower level (i.e., using SQL) and it is assumed those who are granted to use such a kind of back end are trusted users. In such a situation, we recommend to use the myEquivalents interfaces and related access control, for this makes things clearer, less error-prone and, in future, it will allow you to track operations provenance. 
 
 ##Command Line Syntax
 
