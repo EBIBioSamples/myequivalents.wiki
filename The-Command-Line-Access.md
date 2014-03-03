@@ -20,7 +20,7 @@ The command line binary is shipped with the .jar for the relational backend (mye
 Once you have installed and setup the command line package, you can access to the following commands, by using the myeq.sh script. As usually they reflect the [myEquivalents managers](TODO).
 
 ```text
-12:13:41 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh --help
+10:37:34 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh --help
 
 
 
@@ -116,13 +116,17 @@ Options:
                                           documentation)
   -x,--cascade                            Cascades the visibility settings to referring elements
                                           (e.g., from services to entitities)
+  -y,--first-user                         When issuing 'user store', creates a first user (typically
+                                          and admin) in an empty database, bypassing authentication
+                                          and permission checking (requires the database backend,
+                                          see documentation)
 
-12:13:45.494 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
-12:13:48.196 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+10:37:37.587 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
+10:37:39.929 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 The End. Quitting Java with exit code 1.
 Java Finished. Quitting the Shell Too.
-12:13:49 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+10:37:41 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
 ```
 
 
