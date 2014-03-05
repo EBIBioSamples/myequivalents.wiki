@@ -30,7 +30,7 @@ Java Finished. Quitting the Shell Too.
 ```
 
 * You can start from the [admin_user.xml example](TODO) to define the account data that you need. 
-* This command can only be executed when the myEquivalents command line is configured with direct access to the database back end. As said elsewhere, this is no violation of myEquivalents security, since, if you already have the parameters to write in a relational database, you are already able to violate such security at a lower level (i.e., using SQL) and it is assumed those who are granted to use such a kind of back end are trusted users. In such a situation, we recommend to use the myEquivalents interfaces and related access control, for this makes things clearer, less error-prone and, in future, it will allow you to track operations provenance. 
+* This command can only be executed when the myEquivalents command line is configured with direct access to the database back end. As said elsewhere, this isn't a security problem, since, if you already have the parameters to write in a relational database, you are already able to violate myEquivalents security at a lower level (i.e., using SQL) and it is assumed those who are granted to use such a kind of back end are trusted users. Despite that, we recommend to use the myEquivalents interfaces and related access control anyway, for this makes things clearer, less error-prone and, in future, it will allow you to track operations provenance. 
 
 ##Command Line Syntax
 
@@ -150,16 +150,37 @@ Java Finished. Quitting the Shell Too.
 
 ##Usage examples
 
-**Manipulating services**
-
-------- TODO -----
-
-
-
+**Creating or updating a new service**
+```text
+17:23:57 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh service store --user editor --secret editor.secret examples/foo_services.xml
+```
 
 The file [foo_services.xml](https://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/foo_services.xml) contains the same XML-based definitions used in the examples above.
 
-Stored service can be inspected with 'service get' (the same type of XML is returned).
+Stored service can be inspected with 'service get' (the same type of XML is returned):
+
+
+```text
+17:27:26 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh service get 'test.testmain.service6'
+17:27:43.789 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
+17:27:46.009 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<service-items>
+    <repositories/>
+    <service-collections/>
+    <services>
+        <service xsi:type="service" entity-type="testmain.someType1" uri-prefix="http://somewhere.in.the.net/testmain/service6/" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" public-flag="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <description>The Description of a Test Service 6</description>
+        </service>
+    </services>
+</service-items>
+
+Service(s) Fetched
+
+The End. Quitting Java with exit code 0.
+Java Finished. Quitting the Shell Too.
+17:27:47 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+```
 
 
 **Storing a mapping**
