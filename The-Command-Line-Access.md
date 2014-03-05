@@ -18,7 +18,7 @@ The command line binary is shipped with the .jar for the relational backend (mye
 In order to be able to edit information in myEquivalents, such as services and entity mappings, you need to have an editor account in its back end, which, in turn, can only be created by an administrator, as any user account. In order to be able to break this loop, the '--first-user' can be used together with the command 'user store', to create a first administrator user, bypassing any security control that normal apply to the myEquivalents infrastructure: 
 
 ```text
-10:48:25 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh user store --first-user <examples/admin_user.xml
+10:48:25 $ ./myeq.sh user store --first-user <examples/admin_user.xml
 10:48:27.457 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
 10:48:29.748 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
@@ -26,7 +26,7 @@ User Updated
 
 The End. Quitting Java with exit code 0.
 Java Finished. Quitting the Shell Too.
-10:48:30 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+10:48:30 $
 ```
 
 * You can start from the [admin_user.xml example](TODO) to define the account data that you need. 
@@ -37,7 +37,7 @@ Java Finished. Quitting the Shell Too.
 Once you have installed and setup the command line package, you can access to the following commands, by using the myeq.sh script. As usually they reflect the [myEquivalents managers](TODO).
 
 ```text
-10:37:34 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh --help
+10:37:34 $ ./myeq.sh --help
 
 
 
@@ -47,9 +47,9 @@ Command-line access to several functions in the MyEquivalents Infrastructure.
 
 General Syntax:
 
- myeq.sh <command> [options]
+ myeq.sh <command> [dash options] [further options]
 
-Available Commands:
+Available Commands (and specific options)
 
  service store [xml file]
    Creates/Updates service definitions and related entities (service-collections, repositories)
@@ -116,7 +116,7 @@ Available Commands:
  user set role email <viewer|editor|admin>
    Changes the user role (requires admin powers)
 
-Options:
+Options (to be given after 'command' and before further options):
   -d,--release-date <YYYMMDD[-HHMMSS]>    Release date (visibility commands, see documentation)
   -f,--format <out-format>                The result output format. ** ONLY 'xml' IS SUPPORTED IN
                                           THIS VERSION **
@@ -138,12 +138,12 @@ Options:
                                           and permission checking (requires the database backend,
                                           see documentation)
 
-10:37:37.587 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
-10:37:39.929 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
+18:48:31.300 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
+18:48:33.549 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 The End. Quitting Java with exit code 1.
 Java Finished. Quitting the Shell Too.
-10:37:41 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+10:37:41 $
 ```
 
 
@@ -152,16 +152,18 @@ Java Finished. Quitting the Shell Too.
 
 **Creating or updating a new service**
 ```text
-17:23:57 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh service store --user editor --secret editor.secret examples/foo_services.xml
+17:23:57 $ ./myeq.sh service store --user editor --secret editor.secret examples/foo_services.xml
 ```
 
 The file [foo_services.xml](https://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/foo_services.xml) contains the same XML-based definitions used in the examples above.
 
+As usually, these data change operations require to send authentication details of an editor user.
+To store other kind of base entities (repositories, service collections), use the same command and XML format.
+
 Stored service can be inspected with 'service get' (the same type of XML is returned):
 
-
-```text
-17:27:26 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ ./myeq.sh service get 'test.testmain.service6'
+```xml
+17:27:26 $ ./myeq.sh service get 'test.testmain.service6'
 17:27:43.789 [INFO ]: Loading MyEquivalents's Manager Configuration (myeq-manager-config.xml) from CLASSPATH
 17:27:46.009 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -179,8 +181,10 @@ Service(s) Fetched
 
 The End. Quitting Java with exit code 0.
 Java Finished. Quitting the Shell Too.
-17:27:47 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$
+17:27:47 $
 ```
+
+Here, the service is implicitly fetched by the anonymous user (no --user option given) and a result is returned, since the the requested service has public visibility.
 
 
 **Storing a mapping**
@@ -188,7 +192,7 @@ Java Finished. Quitting the Shell Too.
 This creates two pairs of equivalent entities:
 
 ```text
-$ ./myeq.sh mapping store test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3 test.testmain.service7:fooacc4
+$ ./myeq.sh mapping store --user editor.user --secret editor.secret test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3 test.testmain.service7:fooacc4
 11:18:15.699 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 Mapping(s) Updated
@@ -203,7 +207,7 @@ $
 This creates a whole set of entities that are equivalent each other:
 
 ```text
-$ ./myeq.sh mapping store-bundle test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3
+$ ./myeq.sh mapping store-bundle --user editor.user --secret editor.secret test.testmain.service6:fooacc1 test.testmain.service8:fooacc2 test.testmain.service8:fooacc3
 11:13:22.624 [WARN ]: HHH000144: hibernate.connection.autocommit = false breaks the EJB3 specification
 
 Bundle(s) Updated
@@ -261,3 +265,33 @@ $
 ```
 
 Using the --raw option, you will get a shorter XML, where the service-related information (i.e., the `<service>` block on top of the XML above) is omitted.
+
+##Usage examples, access control
+
+**Creating new users**
+This should be used after the creation of a first administrator account (see above), to add further users:
+
+```xml
+18:05:53 [brandizi@poderosaii myequivalents_shell_0.2-SNAPSHOT]$ cat editor_user.xml
+<user
+  email = 'editor.user' name = 'Editor'
+  surname = 'User'
+  role = 'EDITOR'
+  secret = 'editor.secret'
+  password = 'editor.password'>
+  <notes>Editor User</notes>
+</user>
+18:06:01 $ ./myeq.sh user store --user admin --password admin.password editor_user.xml
+```
+
+As a security measure, we recommend to create editor users and use them, rather than administrators, for defining new mapping-related data.
+
+
+**Changing an entity visibility**
+
+```text
+18:40:14 $ ./myeq.sh entity set visibility --user editor.user --secret editor.secret --public-flag false test.testmain.service6:fooacc1
+```
+
+All visibility-related commands have a similar syntax.
+
