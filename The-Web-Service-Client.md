@@ -23,9 +23,7 @@ As usually, you should configure the web service client by means of a [Spring be
 		the factory configured by this bean. See documentation and test classes in the core package for details.
 	-->
 	<bean id="myEquivalentsManagerFactory" class="uk.ac.ebi.fg.myequivalents.webservices.client.WSClientManagerFactory">
-		<constructor-arg>
-			<util:constant static-field="uk.ac.ebi.fg.myequivalents.webservices.client.AccessControlWSClientIT.WS_BASE_URL" />
-		</constructor-arg>
+          <constructor-arg type="java.lang.String" value="http://localhost:8080/myequivalents/ws" />
 	</bean>
 </beans>
 ```
