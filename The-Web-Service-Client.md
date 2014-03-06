@@ -29,7 +29,7 @@ As usually, you should configure the web service client by means of a [Spring be
 ```
 
 
-
+##Usage example
 
 
 The client can be used as shown in the JUnit tests: 
