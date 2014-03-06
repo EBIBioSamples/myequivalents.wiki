@@ -35,6 +35,9 @@ You can change the web application root '/myequivalents' by changing the name of
 
 You can deploy multiple instances of the web application web service on the same Tomcat server, each using a different configuration/back end, by using different values for the app-context-path and app-config-dir parameters above. Of course the clients will need to be configured accordingly (i.e., set a proper web service's root URL). 
 
+###Setting up and enforcing HTTPS connections
+[Here](http://java.dzone.com/articles/setting-ssl-tomcat-5-minutes) you find an example of how to set up Tomcat to support encrypted SSL-based connections and how to enforce them. This is important if your web service clients are connecting through arbitrary networks and not ones that you can trust, such as your LAN. HTTPS connections will encrypt parameters like myEquivalents passwords (which are always part of the web service request body, i.e., all authenticated requests are made via POST HTTP invocations).
+ 
  
 ##Setting up into an application server, non Tomcat
 Although we officially support Jetty and Tomcat only, the generated web application should work with any standard Java application server. What you need to do is: 
