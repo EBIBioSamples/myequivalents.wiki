@@ -62,4 +62,4 @@ When using the xsl parameter above, you cannot point at a document that is locat
   * Ask the administrators of the myEquivalents web server you are using to upload your own xsl file. We plan to support this option in future, within a more general mechanism for user management and accesso control.
   * Write your own forwarding page, using the web service client. We plan to develop examples about that (in JSP or Javascript/AJAX).
   * Deploy your own myEquivalents web service instance. This can be backed by either your own database, or a third-party database, or it could be a proxy to another server (i.e. backed by the web service client).
-  * Ask your user to relax their browser's security restrictions. No, that is not really an option. We mention it just to make it clear that it is totally unrealistic, not to mention irresponsible toward your users.
+  * Ask your user to relax their browser's security restrictions. No, that is not really an option. We mention it just to make it clear that it is totally unrealistic, due to serious security issues, not to mention irresponsible toward your users.
