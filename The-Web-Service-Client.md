@@ -75,5 +75,5 @@ Note that by default the invocation to setAuthenticationCredentials() just prepa
 
 In summary, **credentials is re-send by every manager's operation invocation and the server redo authentication every time**. We have chosen to make it working this way, since this keeps the web layer stateless, i.e., it does not need to create web sessions an maintain cookies or similar trackers on the client side. Performance is not much affected by such an overhead (we are designing caching mechanisms to make it even faster). 
 
-###WARNING: SSL connections are needed in untrusted networks
+**WARNING: SSL connections are needed in untrusted networks**
 All the web service requests are sent around via POST requests, so access passwords are never visible from the corresponding URLs. However, if you use non-encrypted HTTP connections, this data can still be intercepted by spoofing HTTP traffic. So, if you are working on a non reliable network (e.g., over the Internet and not with both the client and the server inside your own LAN). We recommend to [enforce the usage of the HTTPS protocol](TODO).
