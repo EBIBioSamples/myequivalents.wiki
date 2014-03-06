@@ -210,6 +210,9 @@ user.setRole ( Role.ADMIN );
 accMgr.store ( user );
 ```
 
+**Storing user credentials in your application code**
+As you can see in the examples above, it's unavoidable that you store application credentials on the code that invokes myEquivalents operations. That is the reason why we make the distinction between API secret and user password. The former will typically be in the code or in a configuration file, while the user password will used more rarely, for user-related changes. 
+
 
 **Changing entities visibility**
 ```java
