@@ -31,18 +31,49 @@ As usually, you should configure the web service client by means of a [Spring be
 
 ##Usage examples
 
+Once configured as above, the web service client can be used exactly as shown in the [programmatic access documentation](TODO).
 
-The client can be used as shown in the JUnit tests: 
+**Getting the managers**
+
 ```java
-// /myequivalents is the application name (see previous section)
-// /ws is the prefix configured by myequivalents-web/src/main/webapp/WEB-INF/web.xml 
-// and in most cases there is no need to change that
-EntityMappingManager mmgr = new EntityMappingWSClient ( "http://www.yourserver.net:8080/myequivalents/ws" );
-
-EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:acc2" );
-// EntityMappingSearchResult is the same class shown in the other examples above
+EntityMappingManager mmgr = Resources.getInstance ().getMyEqManagerFactory ().newEntityMappingManager ();
 ```
 
-As you can see, the requests syntax for the web service is the same as the one used with the core API. As explained in the introduction, at the moment only the getMappings request is implemented.
+This will point at the URL specified in the Spring configuration file.
 
-'''TODO''': as you can see above, for the moment the managers for the web service client are created directly. This will change soon, for coherence and other practical reasons, we will change the code so that this module too will use the Spring-based approach, described elsewhere. For instance, this will allow one to configure a client that has a local cache, or some other filtering.
+**Accessing the mappings**
+
+This works as any other access mean: 
+```java
+EntityMappingSearchResult result = mmgr.getMappings ( false, "test.testweb.service6:acc1", "test.testweb.service6:acc2" );
+// EntityMappingSearchResult is the same class shown in other examples above
+```
+
+**Setting up Authentication**
+As usually, When you need data-change operations, you need to send the web service proper authentication credentials for a user that has at least the editor role.
+
+As explained elsewhere, this can be done either when you ask a manager: 
+
+```java
+ManagerFactory mfact = Resources.getInstance ().getMyEqManagerFactory ();
+ServiceManager servMgr = mfact.newServiceManager ( "editor", "editor.secret" );
+```
+
+Or after you got the manager:
+```java
+String xml =
+  "<service-items>\n" +
+  "  <services>\n" +
+  "    <service uri-pattern='http://somewhere.in.the.net/testweb/service6/someType1/${accession}'\n" +
+  ... 
+
+servMgr.setAuthenticationCredentials ( "editor", "editor.secret" );
+serviceMgr.storeServicesFromXML ( new StringReader ( xml ) );
+```
+
+Note that by default the invocation to setAuthenticationCredentials() just prepares account parameters. The actual authentication is done when service's operations are invoked (e.g., storeServicesFromXML()), at that point the previously user/secret are put together with the specific request parameters (an XML in this example) and all is sent to the server side of the web service. There, the credentials will be used to access myEquivalents and invoke the request for the specified user.
+
+In summary, **credentials is re-send by every manager's operation invocation and the server redo authentication every time**. We have chosen to make it working this way, since this keeps the web layer stateless, i.e., it does not need to create web sessions an maintain cookies or similar trackers on the client side. Performance is not much affected by such an overhead (we are designing caching mechanisms to make it even faster). 
+
+**WARNING: SSL connections are needed in untrusted networks**
+All the web service requests are sent around via POST requests, so access passwords are never visible from the corresponding URLs. However, if you use non-encrypted HTTP connections, this data can still be intercepted by spoofing HTTP traffic. So, if you are working on a non reliable network (e.g., over the Internet and not with both the client and the server inside your own LAN). We recommend to [enforce the usage of the HTTPS protocol](TODO).
