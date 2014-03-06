@@ -29,6 +29,9 @@ This will cause the web service application to load some test data when it start
 * You can make further tests by using some myEquivalents access interface, for instance the command line set to use the web service client. TODO: add a default configuration.
 
 You can change the web application root '/myequivalents' by changing the name of the .war file mentioned above. Please note, that there is no way you can detach the name of a .war file from the application id that Tomcat maps the file to. Instead, you can name the file like examples#myeq, to get it mapped to /examples/myeq. This is done automatically by the deployment script above (using slashes in app-context parameter).
+
+You can deploy multiple instances of the web application web service on the same Tomcat server, each using a different configuration/back end, by using different values for the app-context-path and app-config-dir parameters above. Of course the clients will need to be configured accordingly (i.e., set a proper web service's root URL). 
+
  
 ##Setting up into an application server, non Tomcat
 Although we officially support Jetty and Tomcat only, the generated web application should work with any standard Java application server. What you need to do is: 
@@ -40,6 +43,9 @@ Although we officially support Jetty and Tomcat only, the generated web applicat
 * If you want test data, set the Java option uk.ac.ebi.fg.myequivalents.test_flag=true (in whatever way your server's documentation tell to do so).
 * Restart the server (or deploy myequivalents.war).
 
+Setting the configuration location in the context.xml allows you to have multiple instances of the myEquivalents service on the same web application server.
+
+
 ##HTTP-Forward Requests
 '/go-to-target' is a request type that is only available from the web service (the other interfaces, such as the programmatic access or the web service client, have a similar method). This gets the identifier of an entity plus the name of a target service and, in most cases, it redirects the client (HTTP/301, Moved Permanently) to the URI that corresponds to the counter-part of the input entity on the target service. In other words, you can put a link like [this](http://localhost:8080/ws/mapping/go-to-target?entity=test.testweb.service8:acc10&service=test.testweb.service7) directly into a web page in your service (service8 in this example), to get the user redirected to the correspondent entity on another service of interest (service7 in the example).
 
@@ -49,7 +55,7 @@ If the input entity is not mapped anywhere in the target service HTTP/404 (Not F
 http://localhost:8080/ws/mapping/go-to-target?entity=test.testweb.service7:acc1&service=test.testweb.service6&xsl=/xsl/myeq/go-to-target.xsl
 ```
 
-would point to an althernativ XSL file located at localhost (i.e., the same domain where myEquivalents is). Typically such stylesheet will take the XML returned by the /go-to-target request for the case of multiple results and it will present such results in a page that has the same layout and formatting used for all the pages at ourserver.com. As you might already have guessed, the [default XSL](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-web/src/main/webapp/go-to-target/multiple-results.xsl) is a good place to start to build such a custom XSL.
+would point to an althernative XSL file located at localhost (i.e., the same domain where myEquivalents is). Typically such stylesheet will take the XML returned by the /go-to-target request for the case of multiple results and it will present such results in a page that has the same layout and formatting used for all the pages at ourserver.com. As you might already have guessed, the [default XSL](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-web/src/main/webapp/go-to-target/multiple-results.xsl) is a good place to start to build such a custom XSL.
 
 ###WARNING: the xsl parameter has a same-domain restriction
 When using the xsl parameter above, you cannot point at a document that is located under a domain different than the one where the myEquivalents web service is. More precisely, if you do that, due to security issues, almost certainly the user browsers will refuse to use such an XSL to render the final landing page. The xsl parameter is a feature designed for those who have access to the same server side that the organisation running myEquivalents has access to. If instead you are using an instance of myEquivalents web service that is outside your domain, you still have other options:
