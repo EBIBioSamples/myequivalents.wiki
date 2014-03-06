@@ -6,6 +6,9 @@ Other myEquivalents access interfaces, such as the [programmatic access](TODO) o
 
 This is also true for the server side of the web service. By default, the web service is configured to use the relational database. As [explained elsewhere](TODO), you can set which database that connects to by changing the Spring meta-data file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server (see below).
 
+The next sections are about the deployment and installation of web service's server side. You find the documentation about the client [here](TODO). 
+
+
 ##Preparing the web service
 A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
 * go to myequivalents root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
