@@ -1,10 +1,14 @@
-The web service allow you to access the myEquivalents functionality via the HTTP protocol and the REST approach. If your client code is based on Java, we recommend that you use this with the web service client counter-part. 
+The web service allow you to access the myEquivalents functionality via the HTTP protocol and the REST approach. This allows external applications to use myEquivalents through a standardised web layer, without the need for direct access to back ends like the relational database, which makes things safer.
 
-As for the command line, you can choose the back-end the web service is based on, by changing the Spring metadata file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server. As in other cases, the default version of this file sets up a relational database back-end and an HSQLDB database.
+The web service can be used by a client application sending in HTTP/REST requests, either directly or by means of some web service library. If your client code is based on Java, we recommend that you use this with the web service client counter-part. This makes things easier and less error-prone. Moreover, if you use the [myEquivalents managers abstractions](TODO), your client will be portable, i.e., independent on the particular myEquivalents access mean.
+
+Other myEquivalents access interfaces, such as the [programmatic access](TODO) or the [command line](TODO), can use the web service to reach a myEquivalents instance.
+
+This is also true for the server side of the web service. By default, the web service is configured to use the relational database. As [explained elsewhere](TODO), you can set which database that connects to by changing the Spring meta-data file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server (see below).
 
 ##Preparing the web service
 A very simple way to run the server component for the web service is to run it via the Maven Jetty plug-in. Do that by: 
-* go to the root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
+* go to myequivalents root source folder and issue 'mvn -P... install', as explained above (Jetty will work with the in-memory HSQL database if you don't use -P).
 * cd myequivalents-web and issue 'mvn -P... jetty:run' 
 
 If you don't notice any error message in the output of such command, you should be able to check that the service is up and running by means of any web browser. For instance, a URL that should work is [this](http://localhost:8080/ws/mapping/get?entity=test.testweb.service7:acc1), which gets some test data stored when you trigger the Jetty plug-in (the database is untouched  when you deploy the .war file, unless you pass uk.ac.ebi.fg.myequivalents.test_flag=true to the JVM). The browser should show the same XML reported in the examples above.
@@ -12,15 +16,17 @@ If you don't notice any error message in the output of such command, you should 
 You can keep the Maven/Jetty instance running and use it to test the web service client (see below).
 
 ##Setting up into an application server, Tomcat
-* Build the war, issuing 'mvn -P... package' from either the top level or the myequivalents-web module. See above for details about Maven profiles. 
+* Build the war, issuing 'mvn -P... package' from either the top level or the myequivalents-web module. See [here](TOO) for details about Maven profiles. 
 * from myequivalents-web, run ./deploy2tomcat.sh <TOMCAT_HOME> [app-context-path] [app-config-dir]. This assumes you're under some Unix system or using an equivalent environment (e.g., Cygnus). The script will copy the generated .war file and the [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml) that corresponds to the database profile selected with -P. The script asks if you want to replace existing files.
 * This means that you can change database parameters on the Tomcat home, even after installation, by changing the myeq-manager-config.xml file. 
 * If you want test-data loaded into the myequivalents database, type (under Bash shell):
 ```bash
 $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
 ```
+This will cause the web service application to load some test data when it starts.
 * Start or run the server, e.g. 'cd $TOMCAT_HOME/bin; ./catalina.sh run'
 * You should be able to see some mappings via an [URL like this](http://localhost:8080/myequivalents/ws/mapping/get?entity=test.testweb.service7:acc1)
+* You can make further tests by using some myEquivalents access interface, for instance the command line set to use the web service client. TODO: add a default configuration.
 
 You can change the web application root '/myequivalents' by changing the name of the .war file mentioned above. Please note, that there is no way you can detach the name of a .war file from the application id that Tomcat maps the file to. Instead, you can name the file like examples#myeq, to get it mapped to /examples/myeq. This is done automatically by the deployment script above (using slashes in app-context parameter).
  
