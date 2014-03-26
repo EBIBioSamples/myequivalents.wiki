@@ -1,18 +1,18 @@
 The functionality in the core module is accessible via a command line too, with pretty much a 1-1 mapping between the methods in the managers and line commands.
 
 ##Obtaining the command line binary
-If you don't want to build the command line package from the [sources and the Maven project](TODO), you can just download it from [here](TODO) and skip the next paragraph.
+If you don't want to build the command line package from the [sources and the Maven project](Building-the-MyEquivalents-Software), you can just download it from [here](http://www.ebi.ac.uk/~maven/m2repo/uk/ac/ebi/fg/myequivalents-cmdline/) and skip the next paragraph.
 
 ##Building the command line binary
-if, instead, you want to build a fresh binary from the sources, obtain them as explained [here](TODO), and follow building instructions. Issuing 'mvn package' or 'mvn install' from the root level of the myEquivalents source package should build the command line .zip, which is put under myequivalents-cmdline/target/myequivalents_shell_*.zip.
+if, instead, you want to build a fresh binary from the sources, obtain them as explained [here](Building-the-MyEquivalents-Software), and follow building instructions. Issuing 'mvn package' or 'mvn install' from the root level of the myEquivalents source package should build the command line .zip, which is put under myequivalents-cmdline/target/myequivalents_shell_*.zip.
 
 ##Installing and configuring from the binary .zip
 Once you explode the command line .zip binary, you'll have the myeq.sh, the starting point for all the myequivalents functionality. This depends on myequivalents_deps.jar, which should be kept in the same directory, as well as on other configuration files, such as [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml). 
 
-As explained in the [configuration documentation](TODO), you should edit such metadata file to define a proper mean to access the a myEquivalents back end, such as the relational database or the web service. By default, the command line is configured with the relational database backend and the HSQL database.
+As explained in the [configuration documentation](myEquivalents-Configuration), you should edit such metadata file to define a proper mean to access the a myEquivalents back end, such as the relational database or the web service. By default, the command line is configured with the relational database backend and the H2 database.
 
 ###Configuration and Java classpath
-The command line binary is shipped with the .jar for the relational backend (myequivalents-db-XXX.jar) and the JDBC driver for the HSQL database. If you want to use other access means for myEquivalents (i.e., the web service), or another relational database (e.g., Oracle), you must either rebuild from the sources, by changing the Maven pom file and setting up proper dependencies (typically you set these in a new Maven profile), or you need to pass a proper Java class path to your command line invocation. That can be done by setting the shell environment variable CLASSPATH, see [here](http://kevinboone.net/classpath.html) and the [myeq.sh script](TODO) for details.
+The command line binary is shipped with the .jar for the relational backend (myequivalents-db-XXX.jar) and the JDBC driver for the HSQL database. If you want to use other access means for myEquivalents (i.e., the web service), or another relational database (e.g., Oracle), you must either rebuild from the sources, by changing the Maven pom file and setting up proper dependencies (typically you set these in a new Maven profile), or you need to pass a proper Java class path to your command line invocation. That can be done by setting the shell environment variable CLASSPATH, see [here](http://kevinboone.net/classpath.html) and the [myeq.sh script](/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq.sh) for details.
 
 ###Populating an empty database from the first administrator user
 In order to be able to edit information in myEquivalents, such as services and entity mappings, you need to have an editor account in its back end, which, in turn, can only be created by an administrator, as any user account. In order to be able to break this loop, the '--first-user' can be used together with the command 'user store', to create a first administrator user, bypassing any security control that normal apply to the myEquivalents infrastructure: 
@@ -29,12 +29,12 @@ Java Finished. Quitting the Shell Too.
 10:48:30 $
 ```
 
-* You can start from the [admin_user.xml example](TODO) to define the account data that you need. 
+* You can start from the [admin_user.xml example](/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/examples/admin_user.xml) to define the account data that you need. 
 * This command can only be executed when the myEquivalents command line is configured with direct access to the database back end. As said elsewhere, this isn't a security problem, since, if you already have the parameters to write in a relational database, you are already able to violate myEquivalents security at a lower level (i.e., using SQL) and it is assumed those who are granted to use such a kind of back end are trusted users. Despite that, we recommend to use the myEquivalents interfaces and related access control anyway, for this makes things clearer, less error-prone and, in future, it will allow you to track operations provenance. 
 
 ##Command Line Syntax
 
-Once you have installed and setup the command line package, you can access to the following commands, by using the myeq.sh script. As usually they reflect the [myEquivalents managers](TODO).
+Once you have installed and setup the command line package, you can access to the following commands, by using the myeq.sh script. As usually they reflect the [myEquivalents managers](/EBIBioSamples/myequivalents/tree/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers/interfaces).
 
 ```text
 10:37:34 $ ./myeq.sh --help
