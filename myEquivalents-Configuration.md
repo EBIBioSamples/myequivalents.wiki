@@ -1,6 +1,6 @@
 ##Composition of myEquivalents Managers
 
-As explained elsewhere, managers [TODO: link] are the way to access myEquivalents functionality. These consists of a set of interfaces and several implementations, such as the database implementation or the web service implementation.
+As explained elsewhere, [managers](/EBIBioSamples/myequivalents/tree/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers/interfaces) are the way to access myEquivalents functionality. These consists of a set of interfaces and several implementations, such as the database implementation or the web service implementation.
 
 Implementation flavours can be flexibly chained and combined, to suit a variety of functional and access needs. This is an example: 
 
