@@ -1,12 +1,12 @@
 The web service allow you to access the myEquivalents functionality via the HTTP protocol and the REST approach. This allows external applications to use myEquivalents through a standardised web layer, without the need for direct access to back ends like the relational database, which makes things safer.
 
-The web service can be used by a client application sending in HTTP/REST requests, either directly or by means of some web service library. If your client code is based on Java, we recommend that you use this with the web service client counter-part. This makes things easier and less error-prone. Moreover, if you use the [myEquivalents managers abstractions](TODO), your client will be portable, i.e., independent on the particular myEquivalents access mean.
+The web service can be used by a client application sending in HTTP/REST requests, either directly or by means of some web service library. If your client code is based on Java, we recommend that you use this with the web service client counter-part. This makes things easier and less error-prone. Moreover, if you use the [myEquivalents managers abstractions](https://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers/interfaces), your client will be portable, i.e., independent on the particular myEquivalents access mean.
 
-Other myEquivalents access interfaces, such as the [programmatic access](TODO) or the [command line](TODO), can use the web service to reach a myEquivalents instance.
+Other myEquivalents access interfaces, such as the [programmatic access](Programmatic-Access) or the [command line](The-Command-Line-Access), can use the web service to reach a myEquivalents instance.
 
-This is also true for the server side of the web service. By default, the web service is configured to use the relational database. As [explained elsewhere](TODO), you can set which database that connects to by changing the Spring meta-data file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server (see below).
+This is also true for the server side of the web service. By default, the web service is configured to use the relational database. As [explained elsewhere](/EBIBioSamples/myequivalents/wiki/Building-the-MyEquivalents-Software), you can set which database that connects to by changing the Spring meta-data file [myeq-manager-config.xml](http://github.com/EBIBioSamples/myequivalents/blob/master/myequivalents-cmdline/src/main/assembly/resources/myeq-manager-config.xml), which has to be put in a proper location on your Java application server (see below).
 
-The next sections are about the deployment and installation of web service's server side. You find the documentation about the client [here](TODO). 
+The next sections are about the deployment and installation of web service's server side. You find the documentation about the client [here](The-Web-Service-Client). 
 
 
 ##Preparing the web service
