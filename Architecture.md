@@ -6,6 +6,6 @@ The myequivalents system is based on Java and the Maven build system. The source
 * [myequivalents-web](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-web), this implements a REST, XML-based web service, which makes it possible to access the myEquivalents functionality via the HTTP protocol and without the need to access a backing storage system, such as a relational database. Specifically, this module contains the server side.
 * [myequivalents-wscli](http://github.com/EBIBioSamples/myequivalents/tree/master/myequivalents-wscli), this is a client for the web service. If you work with Java, this module gives you a high-level API, which is easier to use than building HTTP requests and parsing the XML that is sent back. Moreover, since both the server and the client side are based on [Jersey](http://jersey.java.net/), accessing the web service via this client is likely less error-prone than accessing it via lower-level code.
 
-See the [configuration and composition](wiki/myEquivalents-Configuration), page, for information on how to configure and use the different flavours available for myEquivalents.
+See the [configuration and composition](myEquivalents-Configuration), page, for information on how to configure and use the different flavours available for myEquivalents.
    
 Go back to the [top](Home) to list pages about further details on the above components.
