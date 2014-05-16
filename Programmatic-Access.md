@@ -167,10 +167,10 @@ When you acquire a manager without specifying any user details, myEquivalents im
 ###Types of authentication
 The call in this example makes a 'API-related authentication', i.e., an kind of myEquivalents login that can be used to access myEquivalents mappings and related operations. A 'password secret' is associated to a myEquivalents user that can be used for this type of authentication.
 
-There is another type of myEquivalents login, available for the [AccessControlManager](TODO: link), the full user authentication:
+There is another type of myEquivalents login, available for the [AccessControlManager](/EBIBioSamples/myequivalents/blob/master/myequivalents-core/src/main/java/uk/ac/ebi/fg/myequivalents/managers/interfaces/AccessControlManager.java), the full user authentication:
 
 ```java
-AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@somewhere.net", "test.secret" );
+AccessControlManager accMgr = mgrFactory.newAccessControlManagerFullAuth ( "test.user@somewhere.net", "test.password" );
 ```
 
 when you login in full mode, you have additional access to your account, for example to change your name or your passwords. The idea of having two login types is that the full authentication is more critical and should not be used for most common operations, which are typically present in your client code. In future, we plan to develop a web interface to access user-administration and similar actions. In such a scenario, the full authentication will typically used by human beings via such interface, while the regular authentication will be reserved to user's applications.
