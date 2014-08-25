@@ -1,7 +1,7 @@
-The web service client's source is in the Maven module [myequivalents/myequivalents-wscli](TODO). You can link this module into your project the [same way you do it for the core package](TODO), the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
+The web service client's source is in the Maven module [myequivalents/myequivalents-wscli](/EBIBioSamples/myequivalents/tree/master/myequivalents-wscli). You can link this module into your project the [same way you do it for the core package](Programmatic-Access), the only difference is that 'myequivalents-core' is replaced by 'myequivalents-wscli'.
 
 ##Configuration
-As usually, you should configure the web service client by means of a [Spring bean configuration file](TODO): 
+As usually, you should configure the web service client by means of a [Spring bean configuration file](myEquivalents-Configuration): 
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -31,7 +31,7 @@ As usually, you should configure the web service client by means of a [Spring be
 
 ##Usage examples
 
-Once configured as above, the web service client can be used exactly as shown in the [programmatic access documentation](TODO).
+Once configured as above, the web service client can be used exactly as shown in the [programmatic access documentation](Programmatic-Access).
 
 **Getting the managers**
 
@@ -77,7 +77,7 @@ In summary, **credentials is re-send by every manager's operation invocation and
 
 
 **WARNING: SSL connections are needed in untrusted networks**
-All the web service requests are sent around via POST requests, so access passwords are never visible from the corresponding URLs. However, if you use non-encrypted HTTP connections, this data can still be intercepted by spoofing HTTP traffic. So, if you are working on a non reliable network (e.g., over the Internet and not with both the client and the server inside your own LAN). We recommend to [enforce the usage of the HTTPS protocol](TODO).
+All the web service requests are sent around via POST requests, so access passwords are never visible from the corresponding URLs. However, if you use non-encrypted HTTP connections, this data can still be intercepted by spoofing HTTP traffic. So, if you are working on a non reliable network (e.g., over the Internet and not with both the client and the server inside your own LAN). We recommend to [enforce the usage of the HTTPS protocol](TODO: how to do it in Tomcat).
 
 
 **Do a real authentication when credentials are set**
