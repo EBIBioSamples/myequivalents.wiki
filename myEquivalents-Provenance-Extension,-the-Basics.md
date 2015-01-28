@@ -2,6 +2,5 @@ The provenance extension tracks change operations in myEquivalents, allowing you
 
 In terms of Maven organisation, the modules to manage such extension are under [myequivalents-prov](https://github.com/EBIBioSamples/myequivalents/tree/provenance/myequivalents-prov). As you can see, they have the same structure of the main project: a [core module](https://github.com/EBIBioSamples/myequivalents/tree/provenance/myequivalents-prov/myequivalents-prov-core), plus modules for specific back-ends (eg, [database backend](https://github.com/EBIBioSamples/myequivalents/tree/provenance/myequivalents-prov/myequivalents-prov-db), [web service](https://github.com/EBIBioSamples/myequivalents/tree/provenance/myequivalents-prov/myequivalents-prov-db)).
 
+The extension has some degree of compatibility with the main components. For instance, you may update a database with the database provenance extension and configure the provenance-based web service to use such a database, with no need for the web service client users to upgrade to the provenance version of their client. If they don't do such an upgrade, they won't be able to access to the [provenance interface](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java), but they will still see the base interfaces and database-changing operations sent through such interfaces will be recorded transparently, by the extensions installed on the server side.
 
-
-The cre 
