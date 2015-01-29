@@ -18,4 +18,4 @@ With respect to the slides mentioned above, at the moment the software has these
 * [REST Description for the Web Service](wiki/REST-Description-for-the-Web-Service)
 
 ## The Provenance Extension
-* [The Basics of the myEquivalents Provenance extension](wiki/ProvBasics)
+* [The Basics of the myEquivalents Provenance extension](wiki/myEquivalents-Provenance-Extension,-the-Basics)
