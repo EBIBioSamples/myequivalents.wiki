@@ -29,7 +29,7 @@ assertEquals ( "Expected provenance records not saved (service6:acc1)!", 1, prov
 proves = regMgr.find ( editorUser.getEmail (), "mapping.storeMapping%", null, null, Arrays.asList ( p ( "entity", "%.service8", "acc1" ) ) );
 log.info ( "------ MAPPING RECORDS:\n{}", proves );
 assertEquals ( "Expected provenance records not saved (service6:acc1)!", 2, proves.size () );
-`
+```
 
 The find() method from the [ProvRegistryManager](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java) allows you to search a provenance record by user, operation, or the parameters passed to an operation. The non-null values passed to such method are AND-combined. Two more Date parameters can be passed to find(), which allows for searching over a period during which an operation occurred. Search values of type string can use the special character '%', to indicate 'whatever before/after this'. As you might have guessed, this is passed to the 'LIKE' SQL operator ans hence it works exactly like that.
 
@@ -44,11 +44,11 @@ You can know which strings are used for both operations and model elements, by l
 
 This method is recursively used in [findMappingProv ( String xEntityId, String yEntityId, List<String> validUsers )](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java), which finds all the mapping-change operations that contributed to determine the bundle (equivalence class) where the two entity parameters belong (it yields nothing, if they're not equivalent). Note that this method isn't very fast, since it typically has to make multiple queries against a relational database. Also note that, because of the way mappings are stored in myEquivalents, only partial information can be given about their provenance. For example, in the following situation:
 
-`
+```text
 1) store.mapping (a, b)
 2) store.mapping (b, c)
 3) delete.entity (b)
-`  
+```  
 
 myEquivalents keeps the equivalence between a and c, because, after 2), it stores a, b, c in the same bundle, and 3) just removes b) from such bundle. Invoking findMappingProv(a, c) will return 1) and 2), because this is what initially contributed to link the two entities 3) will be excluded by the result, because, as said, it doesn't change the link between a and c and the way it was obtained.
  
