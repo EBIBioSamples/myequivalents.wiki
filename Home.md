@@ -19,3 +19,4 @@ With respect to the slides mentioned above, at the moment the software has these
 
 ## The Provenance Extension
 * [The Basics of the myEquivalents Provenance extension](wiki/myEquivalents-Provenance-Extension,-the-Basics)
+* [The Command Line Support to Provenance](Command-Line-Support-to-Provenance)
