@@ -11,7 +11,7 @@ The extension has some degree of compatibility with the main components. For ins
 ### Examples and details
 This is an example, taken from a [JUnit test](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-db/src/test/java/uk/ac/ebi/fg/myequivalents/provenance/db/managers/ProvDbEntityMappingManagerTest.java), showing how to fetch provenance information about a previously occurred changes:
 
-`
+```java
 // This will transparently save provenance information, if it's configured to be
 // an instance of the provenance modules, eg, ProvDbEntityMappingManager
 EntityMappingManager mapMgr = mgrFact.newEntityMappingManager ( editorUser.getEmail (), testSecret );
