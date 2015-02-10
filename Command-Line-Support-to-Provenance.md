@@ -33,7 +33,11 @@ The line command embeds the [main commands](The-Command-Line-Access), plus addit
   -o,--prov-operation <arg>                    provenance find, operation to search
 ```
 
-`provenance purge` is of particular interest for the command line interface. This wraps the corresponding method in the [ProvRegistryManager](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java) and can be used to remove old provenance entries. Note that this is done in such a way that the the records about the last operations that contributed to the formation of an equivalence class are preserved.
+The provenance command line can be flexibly configured with different back ends, like the corrsponding base module. However, you need a back end supporting the provenance extension, such as the DB provenance extension or the web service client provenance extension, in order to support all the commands above. The base module for the command line can work with a back end supporting provenance, since, as said in the introduction, these are backward compatible: the extended commands are not available in such scenario, but the provenance of data change operations are automatically tracked.
+
+## Purging old data
+
+the `provenance purge` command is of particular interest for the command line interface. This wraps the corresponding method in the [ProvRegistryManager](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java) and can be used to remove old provenance entries. Note that this is done in such a way that the the records about the last operations that contributed to the formation of an equivalence class are preserved.
 
 For instance, if we have this sequence of operations (and no others that involve the mentioned entities):
 
