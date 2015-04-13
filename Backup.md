@@ -14,4 +14,4 @@ As usually, such interface is available in different back end flavours, like the
 ./myeq.sh backup upload -u admin -s admin.secret test.xml
 ```
 
-If you use the [provenance extension](#the-provenance-extension), the provenance register will be populated with entries of type 'backup.restore' when you use the upload() function. These records will be shown to the user currently invoking such function. Please note that backup() does not dump the users associated to a mapping bundle/equivalence class. This is a limit, due to the fact that [computing this efficiently is not easy](myEquivalents-Provenance-Extension,-the-Basics#advanced-searches).
+If you use the [provenance extension](/#the-provenance-extension), the provenance register will be populated with entries of type 'backup.restore' when you use the upload() function. These records will be shown to the user currently invoking such function. Please note that backup() does not dump the users associated to a mapping bundle/equivalence class. This is a limit, due to the fact that [computing this efficiently is not easy](myEquivalents-Provenance-Extension,-the-Basics#advanced-searches).
