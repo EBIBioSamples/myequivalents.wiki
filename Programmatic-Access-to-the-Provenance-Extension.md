@@ -1,0 +1,5 @@
+For what concerns the programmatic access to the provenance features, see the [examples in the introduction](myEquivalents-Provenance-Extension,-the-Basics). 
+
+The configuration of the database back end works like the [corresponding base module](https://github.com/EBIBioSamples/myequivalents/wiki/Programmatic-Access). In Maven, you have to link [the extension](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-db/pom.xml) only, and it will pull the base module and the core interface automatically. Out of Maven, you the same .jars needed for the base module, plus the one produced by the provenance extension.
+
+As for the configuration, you need the usual [Spring file](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-db/src/test/resources/myeq-manager-config.xml), where you're going to use the [ProvDbManagerFactory](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-db/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/db/managers/ProvDbManagerFactory.java), in place of DbManagerFactory.
