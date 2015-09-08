@@ -4,7 +4,7 @@
 
 ##Current Status
 With respect to the slides mentioned above, at the moment the software has these limitations:
-* only a basic service is implemented, only mappings that are explicitly stored can be fetched back, there is no code that implements closure over service collections.
+* closure over service collections is not implemented yet.
 * MIRIAM support is not available yet.
 
 ## Where to go from here
