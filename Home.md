@@ -4,6 +4,7 @@
 
 ##Current Status
 With respect to the slides mentioned above, at the moment the software has these limitations:
+
 * closure over service collections is not implemented yet.
 * MIRIAM support is not available yet.
 
