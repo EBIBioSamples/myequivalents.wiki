@@ -24,6 +24,8 @@ Further details on how the the entity identity is resolved are available from th
 
 * the service lookup implied by the URI syntaxes above is cached, so it will be slow the first time that function is needed for a given service, it will be much faster afterwards. The cache has the same life span of the JVM or application container (i.e., web service) running myEquivalents (i.e., it's defined as a static field in TODO). This means that, unfortunately, there is no cache when you use the command line with the database backend (with the `mappings get` command), unless you fetch multiple mappings at once.
 
+* at the moment we support URI-based identifiers for mapped entities only. Services, repositories and service collections have only one type of identifier and usually this is an accession (i.e., specific to a myEquivalents instance, organisation or maybe domain). One can always use full URIs as identifiers for such things, what it's not available for them is the dual model of 'accession or URI' and the conversion between the two. This is also a reason why you never use the syntax `<URI>` to specify an identifier for an element like a service.
+
 
 #Java Architecture
 
