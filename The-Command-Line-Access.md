@@ -171,7 +171,7 @@ Stored service can be inspected with 'service get' (the same type of XML is retu
     <repositories/>
     <service-collections/>
     <services>
-        <service xsi:type="service" entity-type="testmain.someType1" uri-prefix="http://somewhere.in.the.net/testmain/service6/" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" public-flag="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <service xsi:type="service" entity-type="testmain.someType1" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" public-flag="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
             <description>The Description of a Test Service 6</description>
         </service>
     </services>
@@ -227,10 +227,10 @@ $ ./myeq.sh mapping get test.testmain.service6:fooacc1
         <service xsi:type="service" entity-type="testmain.someType7" repository-name="test.testmain.repo1" service-collection-name="test.testmain.serviceColl1" name="test.testmain.service7" title="A Test Service 7" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
             <description>The Description of a Test Service 7</description>
         </service>
-        <service xsi:type="service" entity-type="testmain.someType1" uri-prefix="http://somewhere.in.the.net/testmain/service6/" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <service xsi:type="service" entity-type="testmain.someType1" uri-pattern="http://somewhere.in.the.net/testmain/service6/someType1/${accession}" name="test.testmain.service6" title="A Test Service 6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
             <description>The Description of a Test Service 6</description>
         </service>
-        <service xsi:type="service" entity-type="testmain.someType2" uri-prefix="http://somewhere-else.in.the.net/testmain/service8/" repository-name="test.testmain.addedRepo1" name="test.testmain.service8" title="A Test Service 8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+        <service xsi:type="service" entity-type="testmain.someType2" name="test.testmain.service8" title="A Test Service 8" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
             <description>The Description of a Test Service 8</description>
         </service>
     </services>
