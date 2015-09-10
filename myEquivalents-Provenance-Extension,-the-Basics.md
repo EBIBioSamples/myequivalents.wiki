@@ -8,6 +8,7 @@ The extension has some degree of compatibility with the main components. For ins
 ## The Provenance interfaces
 [ProvRegistryManager](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java) is available when a myEquivalents component is configured with [ProvManagerFactory](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvManagerFactory.java). Such interface allows you to get provenance information items, in the form of [ProvenanceRegisterEntry](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterEntry.java). As you can see, an item tracks a single myEquivalents operation, the [parameters](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterParameter.java) that it was invoked with, and the user account it was sent by.
 
+
 ### Examples and details
 This is an example, taken from a [JUnit test](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-db/src/test/java/uk/ac/ebi/fg/myequivalents/provenance/db/managers/ProvDbEntityMappingManagerTest.java), showing how to fetch provenance information about a previously occurred changes:
 
@@ -39,6 +40,7 @@ You can know which strings are used for both operations and model elements, by l
 
 [ProvenanceRegisterParameter](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterParameter.java) has a number of p() helper methods, which ease the building of provenance entry parameters, to be used in searches. For instance, the invocation: p ( "entity", "%.service6", "acc1" ) builds an instance of ProvenanceRegisterParameter that correspond to the entity having acc1 as accession and referring to a service named like '<whatever>.service6'.
 
+
 ### Advanced searches
 [findEntityMappingProv ( String entityId, List<String> validUsers )](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/interfaces/ProvRegistryManager.java) finds all the mapping-change operations that involved the entity parameter. Note that this doesn't include entity delete or mapping delete operations (the method is supposed to work with existing mappings, use the more general interface for other cases).
 
@@ -53,4 +55,5 @@ This method is recursively used in [findMappingProv ( String xEntityId, String y
 myEquivalents keeps the equivalence between a and c, because, after 2), it stores a, b, c in the same bundle, and 3) just removes b) from such bundle. Invoking findMappingProv(a, c) will return 1) and 2), because this is what initially contributed to link the two entities 3) will be excluded by the result, because, as said, it doesn't change the link between a and c and the way it was obtained.
  
 
-
+### Provenance interfaces and URIs
+Because dealing with the dual 'service-name:accession or URI' identification model that myEquivalents support for the entities (TODO:link) is hard, we always convert entity identifiers into the service-name:accession form, before storing them in myEqvuivalents, as [ProvenanceRegisterParameter](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterParameter.java). That means that, no matter how you initially saved a mapping (e.g., by using a URI), provenance-related searches must be done using always the accession-based syntax, and specifying the value and extraValue properties of `ProvenanceRegisterParameter`.
