@@ -51,7 +51,7 @@ ServiceManager serviceMgr = mgrFactory.newServiceManager();
 // ServiceManager serviceMgr = Resources.getInstance ().getMyEqManagerFactory ().newServiceManager();
 ```
 
-In the following sections we show how to manage the mapping entities available in the myEquivalents model. Please refer to [this prsentation](TODO) for an overview of such model. 
+In the following sections we show how to manage the mapping entities available in the myEquivalents model. Please refer to [this presentation](TODO) for an overview of such model. 
 
 ##Service-related interfaces
 **Defining a new service**
