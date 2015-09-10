@@ -149,6 +149,27 @@ for ( Bundle bset: result.getBundles () )
     // entity.getService() and entity.getAccession()
 ```
 
+##Storing/Fetching mappings via URI identifiers
+
+As explained in TODO, URIs can be used to refer to mapped entities:
+
+```java
+eMgr.storeMappings ( 
+  ":<http://somewhere.in.the.net/testservmgr/service6/someType1/acc1", "test.testservmgr.service6:acc2" 
+);
+
+// Automatic conversion int the other form
+//
+EntityMappingSearchResult result = emMgr.getMappings ( "test.testservmgr.service6:acc1" );
+
+// gives the same result
+result = emMgr.getMappings ( "_:<http://somewhere.in.the.net/testservmgr/service6/someType1/acc1>" );
+
+// still equivalent, but a bit slower at first (must search the service that matches)
+result = emMgr.getMappings ( "<http://somewhere.in.the.net/testservmgr/service6/someType1/acc1>" );
+```
+
+
 
 ##User and permission administration
 
