@@ -57,7 +57,6 @@ In the following sections we show how to manage the mapping entities available i
 **Defining a new service**
 ```java
 service1 = new Service ( "test.testservmgr.service1", "testservmgr.someType1", "A Test Service 1", "The Description of a Test Service 1" );
-service1.setUriPrefix ( "http://somewhere.in.the.net/testservmgr/service1/" );
 service1.setUriPattern ( 
   "http://somewhere.in.the.net/testservmgr/service1/someType1/${accession}" );
 
