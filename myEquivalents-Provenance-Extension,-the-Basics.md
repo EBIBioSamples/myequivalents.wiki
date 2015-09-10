@@ -56,4 +56,22 @@ myEquivalents keeps the equivalence between a and c, because, after 2), it store
  
 
 ### Provenance interfaces and URIs
-Because dealing with the dual 'service-name:accession or URI' identification model that myEquivalents support for the entities (TODO:link) is hard, we always convert entity identifiers into the service-name:accession form, before storing them in myEqvuivalents, as [ProvenanceRegisterParameter](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterParameter.java). That means that, no matter how you initially saved a mapping (e.g., by using a URI), provenance-related searches must be done using always the accession-based syntax, and specifying the value and extraValue properties of `ProvenanceRegisterParameter`.
+Because dealing with the dual 'service-name:accession or URI' identification model that myEquivalents support for the entities (TODO:link) is hard, we always convert entity identifiers into the service-name:accession form, before storing them in myEqvuivalents, as [ProvenanceRegisterParameter](https://github.com/EBIBioSamples/myequivalents/blob/provenance/myequivalents-prov/myequivalents-prov-core/src/main/java/uk/ac/ebi/fg/myequivalents/provenance/model/ProvenanceRegisterParameter.java). That means that, no matter how you initially saved a mapping (e.g., by using a URI), you will always find `ProvenanceRegisterParameter` objects having value and extraValue set with service name and accession respectively (as usually, service name is '_' in the case of a generic URI). That said, there are `ProvenanceRegisterParameter.pent()` forms that supports the `*:<URI>` syntax for entities.
+
+Example:
+
+```java
+// assume the URI is about service8
+mapMgr.storeMappingBundle ( "test.testmain.service6:acc2", ":<http://www.find.me.in.the.net/service8/acc1>" );
+
+// service+accession is the form stored for the provenance parameters
+List<ProvenanceRegisterEntry> proves = regMgr.find ( editorUser.getEmail (), "mapping.storeMappings", null, null, 
+  Arrays.asList ( p ( "entity", "%.service8", "acc1" ) ) 
+);
+
+// This works too, but you never see URIs in the results
+proves = regMgr.find ( editorUser.getEmail (), "mapping.storeMappings", null, null, 
+  Arrays.asList ( pent ( entityIdResolver, ":<http://www.find.me.in.the.net/service8/acc1>" ) ) 
+);
+
+```
