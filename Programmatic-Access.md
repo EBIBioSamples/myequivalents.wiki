@@ -148,7 +148,7 @@ for ( Bundle bset: result.getBundles () )
 
 ##Storing/Fetching mappings via URI identifiers
 
-As explained in [Architecture](Architecture), URIs can be used to refer to mapped entities:
+As explained in [Architecture](Architecture#two-types-of-entity-identifiers), URIs can be used to refer to mapped entities:
 
 ```java
 eMgr.storeMappings ( 
