@@ -29,7 +29,7 @@ $ export JAVA_OPTS='-Duk.ac.ebi.fg.myequivalents.test_flag=true'
 This will cause the web service application to load some test data when it starts.
 * Start or run the server, e.g. 'cd $TOMCAT_HOME/bin; ./catalina.sh run'
 * You should be able to see some mappings via an [URL like this](http://localhost:8080/myequivalents/ws/mapping/get?entity=test.testweb.service7:acc1)
-* You can make further tests by using some myEquivalents access interface, for instance the command line set to use the web service client. TODO: add a default configuration.
+* You can make further tests by using some myEquivalents access interface, for instance the command line set to use the web service client. 
 
 You can change the web application root '/myequivalents' by changing the name of the .war file mentioned above. Please note, that there is no way you can detach the name of a .war file from the application id that Tomcat maps the file to. Instead, you can name the file like examples#myeq, to get it mapped to /examples/myeq. This is done automatically by the deployment script above (using slashes in app-context parameter).
 
