@@ -83,7 +83,6 @@ String xml =
 "<service-items>\n" +
 "  <services>\n" +
 "    <service uri-pattern='http://somewhere.in.the.net/testservmgr/service6/someType1/${accession}'\n" + 
-"           uri-prefix='http://somewhere.in.the.net/testservmgr/service6/'\n" + 
 "           entity-type='testservmgr.someType1' title='A Test Service 6' name='test.testservmgr.service6'>\n" +
 "      <description>The Description of a Test Service 6</description>\n" + 
 "    </service>\n" + 
@@ -92,8 +91,7 @@ String xml =
 "           service-collection-name = 'test.testservmgr.serviceColl1'>\n" +
 "      <description>The Description of a Test Service 7</description>\n" +
 "    </service>\n" +
-"    <service uri-prefix='http://somewhere-else.in.the.net/testservmgr/service8/'\n" +
-"             entity-type='testservmgr.someType2' title='A Test Service 8' name='test.testservmgr.service8'>\n" + 
+"    <service entity-type='testservmgr.someType2' title='A Test Service 8' name='test.testservmgr.service8'>\n" + 
 "      <description>The Description of a Test Service 8</description>\n" + 
 "    </service>\n" +
 "  </services>\n" +
