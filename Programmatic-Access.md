@@ -8,9 +8,11 @@ If your application is built through Maven, as we recommend, the details are as 
 
 ```xml
 <repository>
-  <id>ebi-repo</id>
-  <name>EBI repo</name>
-  <url>http://www.ebi.ac.uk/~maven/m2repo</url>
+  <id>EBIBioSamples-GH-repo</id>
+  <url>https://raw.githubusercontent.com/EBIBioSamples/EBIBioSamples.github.io/maven-repo</url>
+  <snapshots>
+    <enabled>true</enabled>
+  </snapshots>
 </repository>
 ```
 
