@@ -1,4 +1,4 @@
-#myEuivalents Rationale and Data model
+#myEquivalents Rationale and Data model
 
 This is explained in these [slides](http://bar.ebi.ac.uk:8080/trac/raw-attachment/wiki/ESD/XRefs/myequivalents_pres_20130214.pdf).
 
