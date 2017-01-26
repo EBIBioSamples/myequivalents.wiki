@@ -1,6 +1,6 @@
 #myEquivalents Rationale and Data model
 
-This is explained in these [slides](http://bar.ebi.ac.uk:8080/trac/raw-attachment/wiki/ESD/XRefs/myequivalents_pres_20130214.pdf).
+This is explained in these [slides](http://www.slideshare.net/mbrandizi/myequivalents-pres-20130214).
 
 #Two Types of Entity identifiers
 
