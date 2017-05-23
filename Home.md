@@ -2,13 +2,13 @@
 
 **Please, see [this presentation](http://www.slideshare.net/mbrandizi/myequivalents-pres-20130214) before reading this guide.**
 
-##Current Status
+## Current Status
 With respect to the slides mentioned above, at the moment the software has these limitations:
 
 * closure over service collections is not implemented yet.
 * MIRIAM support is not available yet.
 
-## Where to go from here
+## Where to go from here
 * [Architecture](Architecture)
 * [myEquivalents Configuration](myEquivalents-Configuration)
 * [Building the Software](Building-the-MyEquivalents-Software)
